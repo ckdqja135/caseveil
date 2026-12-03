@@ -1,0 +1,203 @@
+import { useState } from 'react'
+import { alibiFor, questionsFor, search, visibleEdges } from '../game/progress'
+import type { Anchor } from './anchor'
+import { AssetImage, Modal, SheetHead } from './common'
+import { IconCheck } from './icons'
+import { useReader } from './ReaderContext'
+import { EvidenceBlock, Face } from './Thread'
+
+export function CharacterCard({ id, anchor }: { id: string; anchor?: Anchor }) {
+  const { c, progress, dispatch, close, faces, setFaces } = useReader()
+  const [show, setShow] = useState<'alibi' | 'questions' | null>(null)
+  const ch = c.characters.find((x) => x.id === id)!
+  const alibi = alibiFor(c, progress, id)
+  const questions = questionsFor(c, progress, id)
+  const isPov = progress.povId === id
+  const status = progress.endingOpened && c.ending.status.characterId === id ? c.ending.status.label : null
+
+  return (
+    <Modal label={`${ch.name} 소개`} onClose={close} anchor={anchor} className="card">
+      {faces && <Face characterId={id} size={132} />}
+      <b>{ch.name}</b>
+      <small>{ch.role}</small>
+      {status && <span className="status">{status}</span>}
+      <p>{ch.intro}</p>
+
+      <button
+        type="button"
+        className="card-btn"
+        disabled={!alibi}
+        aria-expanded={show === 'alibi'}
+        onClick={() => setShow(show === 'alibi' ? null : 'alibi')}
+      >
+        {alibi ? '이 인물의 알리바이 읽기' : '알리바이 · 첫 진술 뒤'}
+      </button>
+      {show === 'alibi' && alibi && <p className="card-q">{alibi}</p>}
+
+      <button
+        type="button"
+        className="card-btn"
+        disabled={questions.length === 0}
+        aria-expanded={show === 'questions'}
+        onClick={() => setShow(show === 'questions' ? null : 'questions')}
+      >
+        {questions.length ? `단서로 다시 묻기 · ${questions.length}` : '다시 묻기 · 단서 찾은 뒤'}
+      </button>
+      {show === 'questions' &&
+        questions.map((q) => (
+          <div key={q.question} className="card-q">
+            <b>{q.question}</b>
+            <span>{q.answer}</span>
+          </div>
+        ))}
+
+      <button
+        type="button"
+        className="card-btn"
+        disabled={isPov}
+        onClick={() => dispatch({ type: 'choosePov', characterId: id })}
+      >
+        {isPov ? '지금 이 인물 시점으로 읽는 중' : '이 인물 시점으로 읽기'}
+      </button>
+      <button type="button" className="card-face" onClick={() => setFaces(!faces)}>
+        {faces ? '얼굴 그림 끄기' : '얼굴 그림 켜기'}
+      </button>
+    </Modal>
+  )
+}
+
+/** The venue in the center of the map, or an extra party such as an alias. */
+export function NodeCard({ id, anchor }: { id: string; anchor?: Anchor }) {
+  const { c, progress, close } = useReader()
+  const node = c.nodes.find((n) => n.id === id)!
+  const isPlace = id === c.place.nodeId
+  const name = (nodeId: string) => c.nodes.find((n) => n.id === nodeId)?.name ?? nodeId
+  const links = isPlace ? [] : visibleEdges(c, progress).filter((e) => e.from === id || e.to === id)
+  return (
+    <Modal label={node.name} onClose={close} anchor={anchor} className="card">
+      {isPlace && c.place.imageId && <AssetImage id={c.place.imageId} className="card-place" />}
+      <b>{node.name}</b>
+      <p>{node.description}</p>
+      {links.map((e) => (
+        <p key={`${e.from}-${e.to}`} className="card-q">
+          {name(e.from === id ? e.to : e.from)} · {e.label}
+        </p>
+      ))}
+    </Modal>
+  )
+}
+
+export function EvidenceSheet({ id }: { id: string }) {
+  const { close } = useReader()
+  return (
+    <Modal label={`증거 카드 ${id}`} onClose={close} className="narrow">
+      <SheetHead title="증거 카드" onClose={close} />
+      <div className="sheet-b">
+        <EvidenceBlock id={id} />
+      </div>
+    </Modal>
+  )
+}
+
+export function EvidenceList() {
+  const { c, progress, close, replace } = useReader()
+  return (
+    <Modal label="열린 증거" onClose={close} className="narrow">
+      <SheetHead title="열린 증거" sub={`${progress.opened.length}장 · 누르면 전문을 볼 수 있어요`} onClose={close} />
+      <div className="sheet-b list">
+        {progress.opened.length === 0 && <p className="empty">아직 열어 본 증거가 없어요.</p>}
+        {progress.opened.map((id) => (
+          <button key={id} type="button" className="list-row" onClick={() => replace({ type: 'evidence', id })}>
+            <span className="ev-id">{id}</span>
+            <span>
+              <b>{c.cards[id].place}</b>
+              <small>{c.cards[id].text}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+    </Modal>
+  )
+}
+
+function Snippet({ text, query }: { text: string; query: string }) {
+  const q = query.trim()
+  const at = text.toLowerCase().indexOf(q.toLowerCase())
+  const start = Math.max(0, at - 30)
+  const end = Math.min(text.length, at + q.length + 50)
+  return (
+    <small>
+      {start > 0 && '…'}
+      {text.slice(start, at)}
+      <mark className="hit">{text.slice(at, at + q.length)}</mark>
+      {text.slice(at + q.length, end)}
+      {end < text.length && '…'}
+    </small>
+  )
+}
+
+export function SearchSheet() {
+  const { c, progress, close, replace, goto } = useReader()
+  const [query, setQuery] = useState('')
+  const hits = search(c, progress, query)
+  return (
+    <Modal label="본문 검색" onClose={close} className="narrow">
+      <SheetHead title="본문 검색" sub="읽은 장, 지금 시점의 글, 열어 본 증거에서 찾아요" onClose={close} />
+      <div className="sheet-b list">
+        <input
+          className="sheet-input"
+          type="search"
+          data-autofocus
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="찾을 말"
+        />
+        {query.trim() && hits.length === 0 && <p className="empty">찾은 내용이 없어요.</p>}
+        {hits.map((hit, i) => (
+          <button
+            key={i}
+            type="button"
+            className="list-row"
+            onClick={() => (hit.kind === 'card' ? replace({ type: 'evidence', id: hit.cardId }) : goto(hit.chapterId))}
+          >
+            <span>
+              <b>{hit.label}</b>
+              <Snippet text={hit.text} query={query} />
+            </span>
+          </button>
+        ))}
+      </div>
+    </Modal>
+  )
+}
+
+export function ChapterMenu({ anchor }: { anchor: Anchor }) {
+  const { c, progress, goto, close } = useReader()
+  const items = c.chapters.map((ch) => ({ id: ch.id, title: ch.title }))
+  if (progress.endingOpened) items.push({ id: c.ending.id, title: c.ending.title })
+  return (
+    <Modal label="목차" onClose={close} anchor={anchor} className="menu">
+      <a className="menu-item two" href="#/" onClick={close}>
+        <span>사건집</span>
+        <small>처음 화면으로</small>
+      </a>
+      <div className="menu-sep" />
+      <div className="menu-h">{c.title}</div>
+      {items.map((item) => {
+        const reached = progress.reached.includes(item.id)
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className="menu-item"
+            disabled={!reached}
+            onClick={() => goto(item.id)}
+          >
+            <span>{item.title}</span>
+            {progress.current === item.id && <IconCheck />}
+          </button>
+        )
+      })}
+    </Modal>
+  )
+}

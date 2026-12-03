@@ -1,0 +1,696 @@
+{
+  "images": {
+    "archive.scene": {
+      "file": "archive/scene.png",
+      "alt": "빈 음반 받침대가 놓인 청음실"
+    },
+    "archive.reception": {
+      "file": "archive/reception.png",
+      "alt": "영수증 프린터와 대기 의자가 있는 기록관 접수대"
+    },
+    "planetarium.scene": {
+      "file": "planetarium/scene.png",
+      "alt": "관측창 너머로 돔이 보이는 천문관 투사실"
+    },
+    "planetarium.lobby": {
+      "file": "planetarium/lobby.png",
+      "alt": "안내판과 객석 입구가 보이는 천문관 로비"
+    },
+    "auction.scene": {
+      "file": "auction/scene.png",
+      "alt": "옛 직조공장 경매장 무대에 걸린 쪽빛 직물 작품"
+    },
+    "auction.dispatch": {
+      "file": "auction/dispatch.png",
+      "alt": "직물 선반과 포장 상자가 있는 출고실"
+    },
+    "courtyard.scene": {
+      "file": "courtyard/scene.png",
+      "alt": "조각관 복도에서 바라본 조각 작품과 시계, 파란 화분이 있는 뜰"
+    },
+    "market.scene": {
+      "file": "market/scene.png",
+      "alt": "폐장 직후 교환권 탁자와 천막이 보이는 시장"
+    },
+    "radio.scene": {
+      "file": "radio/scene.png",
+      "alt": "비 내리는 항구가 창에 보이는 지역 방송국 조정실"
+    },
+    "rink.scene": {
+      "file": "rink/scene.png",
+      "alt": "동문 모임 탁자와 메달 전시함이 있는 롤러스케이트장 로비"
+    },
+    "letterpress.scene": {
+      "file": "letterpress/scene.png",
+      "alt": "활자 서랍과 교정 인쇄기가 놓인 옛 인쇄소"
+    },
+    "regatta.scene": {
+      "file": "regatta/scene.png",
+      "alt": "모형 배와 도착 깃발이 놓인 실내 경주 수조"
+    },
+    "dongbaek.scene": {
+      "file": "dongbaek/scene.png",
+      "alt": "작업대와 필름 통 선반이 있는 동백극장 2층 보관실"
+    },
+    "dongbaek.lobby": {
+      "file": "dongbaek/lobby.png",
+      "alt": "동백 그림과 오래된 매표소가 있는 동백극장 로비"
+    },
+    "dongbaek.victim": {
+      "file": "dongbaek/victim.png",
+      "alt": "동백극장 객석을 배경으로 한 극장주 기태문의 초상"
+    }
+  },
+  "atlases": {
+    "archive.cast": {
+      "file": "archive/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "archive.yun-chaerim": {
+          "alt": "윤채림",
+          "x": 36,
+          "y": 128,
+          "width": 320,
+          "height": 320
+        },
+        "archive.bae-ideun": {
+          "alt": "배이든",
+          "x": 438,
+          "y": 132,
+          "width": 320,
+          "height": 320
+        },
+        "archive.ju-danbi": {
+          "alt": "주단비",
+          "x": 804,
+          "y": 161,
+          "width": 320,
+          "height": 320
+        },
+        "archive.o-hangyeol": {
+          "alt": "오한결",
+          "x": 1174,
+          "y": 103,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "archive.props": {
+      "file": "archive/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "archive.disc": {
+          "alt": "가장자리에 초승달 모양 파손 자국이 있는 유리 음반",
+          "x": 1,
+          "y": 334,
+          "width": 468,
+          "height": 478
+        },
+        "archive.folder": {
+          "alt": "회색 보존 폴더",
+          "x": 482,
+          "y": 12,
+          "width": 543,
+          "height": 978
+        },
+        "archive.receipt": {
+          "alt": "접수 영수증 삽화",
+          "x": 1073,
+          "y": 342,
+          "width": 401,
+          "height": 609
+        }
+      }
+    },
+    "planetarium.cast": {
+      "file": "planetarium/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "planetarium.im-saebom": {
+          "alt": "임새봄",
+          "x": 44,
+          "y": 147,
+          "width": 320,
+          "height": 320
+        },
+        "planetarium.mun-taegyeong": {
+          "alt": "문태경",
+          "x": 438,
+          "y": 133,
+          "width": 320,
+          "height": 320
+        },
+        "planetarium.seo-yugeon": {
+          "alt": "서유건",
+          "x": 783,
+          "y": 145,
+          "width": 320,
+          "height": 320
+        },
+        "planetarium.baek-noeul": {
+          "alt": "백노을",
+          "x": 1174,
+          "y": 132,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "planetarium.props": {
+      "file": "planetarium/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "planetarium.folder": {
+          "alt": "파란 원이 붙은 시연판 폴더",
+          "x": 0,
+          "y": 11,
+          "width": 804,
+          "height": 1002
+        },
+        "planetarium.timer": {
+          "alt": "장비 타이머 삽화",
+          "x": 846,
+          "y": 22,
+          "width": 597,
+          "height": 400
+        },
+        "planetarium.log": {
+          "alt": "상영 기록지 삽화",
+          "x": 783,
+          "y": 421,
+          "width": 744,
+          "height": 590
+        }
+      }
+    },
+    "auction.cast": {
+      "file": "auction/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "auction.han-yeoul": {
+          "alt": "한여울",
+          "x": 34,
+          "y": 117,
+          "width": 316,
+          "height": 316
+        },
+        "auction.gu-haeju": {
+          "alt": "구해주",
+          "x": 416,
+          "y": 114,
+          "width": 320,
+          "height": 320
+        },
+        "auction.park-haram": {
+          "alt": "박하람",
+          "x": 809,
+          "y": 107,
+          "width": 314,
+          "height": 314
+        },
+        "auction.an-jihu": {
+          "alt": "안지후",
+          "x": 1187,
+          "y": 108,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "auction.props": {
+      "file": "auction/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "auction.textile": {
+          "alt": "두 줄의 흰 파도가 수놓인 쪽빛 천",
+          "x": 6,
+          "y": 52,
+          "width": 498,
+          "height": 882
+        },
+        "auction.handoff-slip": {
+          "alt": "왼쪽 가장자리에 쪽빛 점 두 개가 찍힌 인계표 삽화",
+          "x": 535,
+          "y": 67,
+          "width": 492,
+          "height": 879
+        },
+        "auction.tag": {
+          "alt": "점 두 개가 찍힌 작업대 표식의 확대 삽화",
+          "x": 1054,
+          "y": 28,
+          "width": 473,
+          "height": 850
+        }
+      }
+    },
+    "courtyard.cast": {
+      "file": "courtyard/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "courtyard.chae-dasol": {
+          "alt": "채다솔",
+          "x": 51,
+          "y": 132,
+          "width": 320,
+          "height": 320
+        },
+        "courtyard.no-siyun": {
+          "alt": "노시윤",
+          "x": 421,
+          "y": 114,
+          "width": 320,
+          "height": 320
+        },
+        "courtyard.jeong-raon": {
+          "alt": "정라온",
+          "x": 807,
+          "y": 132,
+          "width": 320,
+          "height": 320
+        },
+        "courtyard.yu-seonjae": {
+          "alt": "유선재",
+          "x": 1184,
+          "y": 112,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "courtyard.props": {
+      "file": "courtyard/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "courtyard.print": {
+          "alt": "지역지 사진의 인쇄물 형태를 보여 주는 삽화",
+          "x": 16,
+          "y": 148,
+          "width": 478,
+          "height": 715
+        },
+        "courtyard.key": {
+          "alt": "파란 꼬리표가 붙은 점검창 열쇠",
+          "x": 519,
+          "y": 195,
+          "width": 483,
+          "height": 605
+        },
+        "courtyard.sightline": {
+          "alt": "삼각 지지대와 둥근 시계가 겹쳐 보이는 모습을 그린 스케치",
+          "x": 1029,
+          "y": 95,
+          "width": 488,
+          "height": 776
+        }
+      }
+    },
+    "market.cast": {
+      "file": "market/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "market.seo-munjeong": {
+          "alt": "서문정",
+          "x": 47,
+          "y": 104,
+          "width": 320,
+          "height": 320
+        },
+        "market.choi-rubin": {
+          "alt": "최루빈",
+          "x": 424,
+          "y": 88,
+          "width": 320,
+          "height": 320
+        },
+        "market.jang-haeri": {
+          "alt": "장해리",
+          "x": 805,
+          "y": 110,
+          "width": 320,
+          "height": 320
+        },
+        "market.gwon-moa": {
+          "alt": "권모아",
+          "x": 1186,
+          "y": 92,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "market.props": {
+      "file": "market/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "market.tokens": {
+          "alt": "동그란 표식이 눌린 나무 교환권",
+          "x": 8,
+          "y": 244,
+          "width": 482,
+          "height": 572
+        },
+        "market.slip": {
+          "alt": "비용 전표가 끼워진 원본철",
+          "x": 510,
+          "y": 48,
+          "width": 508,
+          "height": 910
+        },
+        "market.pouch": {
+          "alt": "현금 봉투와 함께 쓰는 청록색 천 주머니",
+          "x": 1027,
+          "y": 181,
+          "width": 500,
+          "height": 690
+        }
+      }
+    },
+    "radio.cast": {
+      "file": "radio/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "radio.i-nagyeong": {
+          "alt": "이나경",
+          "x": 43,
+          "y": 120,
+          "width": 320,
+          "height": 320
+        },
+        "radio.cha-geonu": {
+          "alt": "차건우",
+          "x": 425,
+          "y": 113,
+          "width": 320,
+          "height": 320
+        },
+        "radio.mun-hajin": {
+          "alt": "문하진",
+          "x": 804,
+          "y": 133,
+          "width": 320,
+          "height": 320
+        },
+        "radio.do-gyeomsu": {
+          "alt": "도겸수",
+          "x": 1185,
+          "y": 118,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "radio.props": {
+      "file": "radio/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "radio.recorder": {
+          "alt": "소형 녹음기",
+          "x": 13,
+          "y": 102,
+          "width": 484,
+          "height": 889
+        },
+        "radio.cues": {
+          "alt": "서로 다른 색 띠가 있는 녹음 카드들",
+          "x": 513,
+          "y": 101,
+          "width": 502,
+          "height": 756
+        },
+        "radio.folder": {
+          "alt": "조개 모양 문진이 놓인 자료철",
+          "x": 1026,
+          "y": 17,
+          "width": 502,
+          "height": 978
+        }
+      }
+    },
+    "rink.cast": {
+      "file": "rink/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "rink.hong-dain": {
+          "alt": "홍다인",
+          "x": 36,
+          "y": 117,
+          "width": 320,
+          "height": 320
+        },
+        "rink.nam-riho": {
+          "alt": "남리호",
+          "x": 421,
+          "y": 105,
+          "width": 320,
+          "height": 320
+        },
+        "rink.seol-yeonju": {
+          "alt": "설연주",
+          "x": 805,
+          "y": 132,
+          "width": 320,
+          "height": 320
+        },
+        "rink.gang-dohyeon": {
+          "alt": "강도현",
+          "x": 1192,
+          "y": 111,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "rink.props": {
+      "file": "rink/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "rink.medal": {
+          "alt": "푸른 리본에 달린 은빛 메달 삽화",
+          "x": 45,
+          "y": 97,
+          "width": 411,
+          "height": 795
+        },
+        "rink.scale": {
+          "alt": "화면이 비어 있는 출입구 탁상 저울",
+          "x": 497,
+          "y": 202,
+          "width": 527,
+          "height": 659
+        },
+        "rink.case": {
+          "alt": "올리브색 물품 상자",
+          "x": 1053,
+          "y": 330,
+          "width": 467,
+          "height": 416
+        }
+      }
+    },
+    "letterpress.cast": {
+      "file": "letterpress/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "letterpress.baek-seongha": {
+          "alt": "백성하",
+          "x": 37,
+          "y": 116,
+          "width": 320,
+          "height": 320
+        },
+        "letterpress.pyeon-aram": {
+          "alt": "편아람",
+          "x": 425,
+          "y": 123,
+          "width": 320,
+          "height": 320
+        },
+        "letterpress.min-useok": {
+          "alt": "민우석",
+          "x": 803,
+          "y": 115,
+          "width": 320,
+          "height": 320
+        },
+        "letterpress.ha-jinseo": {
+          "alt": "하진서",
+          "x": 1182,
+          "y": 130,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "letterpress.props": {
+      "file": "letterpress/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "letterpress.type": {
+          "alt": "나무 간격재와 금속 활자 두 점",
+          "x": 46,
+          "y": 276,
+          "width": 397,
+          "height": 500
+        },
+        "letterpress.proof": {
+          "alt": "가장자리에 별 장식을 찍은 교정지 삽화",
+          "x": 503,
+          "y": 108,
+          "width": 486,
+          "height": 778
+        },
+        "letterpress.envelope": {
+          "alt": "파란 띠를 두른 견본 보관 봉투",
+          "x": 1018,
+          "y": 292,
+          "width": 497,
+          "height": 437
+        }
+      }
+    },
+    "regatta.cast": {
+      "file": "regatta/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "regatta.na-sorim": {
+          "alt": "나소림",
+          "x": 33,
+          "y": 127,
+          "width": 320,
+          "height": 320
+        },
+        "regatta.seok-taein": {
+          "alt": "석태인",
+          "x": 413,
+          "y": 106,
+          "width": 320,
+          "height": 320
+        },
+        "regatta.go-yeorin": {
+          "alt": "고여린",
+          "x": 802,
+          "y": 127,
+          "width": 320,
+          "height": 320
+        },
+        "regatta.o-seungdam": {
+          "alt": "오승담",
+          "x": 1185,
+          "y": 111,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "regatta.props": {
+      "file": "regatta/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "regatta.boat": {
+          "alt": "밝은 삼각 돛이 달린 파란 모형 배",
+          "x": 18,
+          "y": 180,
+          "width": 481,
+          "height": 689
+        },
+        "regatta.buoy": {
+          "alt": "짙은 가로 줄이 있는 나무 부표",
+          "x": 586,
+          "y": 16,
+          "width": 357,
+          "height": 926
+        },
+        "regatta.badge": {
+          "alt": "동그란 황색 패치가 있는 경주장 목걸이 표찰",
+          "x": 1092,
+          "y": 16,
+          "width": 422,
+          "height": 908
+        }
+      }
+    },
+    "dongbaek.cast": {
+      "file": "dongbaek/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "dongbaek.sin-seoryeong": {
+          "alt": "신서령",
+          "x": 32,
+          "y": 130,
+          "width": 320,
+          "height": 320
+        },
+        "dongbaek.jeong-doha": {
+          "alt": "정도하",
+          "x": 416,
+          "y": 120,
+          "width": 320,
+          "height": 320
+        },
+        "dongbaek.im-haeon": {
+          "alt": "임해온",
+          "x": 807,
+          "y": 123,
+          "width": 320,
+          "height": 320
+        },
+        "dongbaek.mun-jaeha": {
+          "alt": "문재하",
+          "x": 1184,
+          "y": 111,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "dongbaek.props": {
+      "file": "dongbaek/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "dongbaek.badge": {
+          "alt": "끝이 해진 자주색 직조 고리가 달린 황동 명찰",
+          "x": 42,
+          "y": 125,
+          "width": 454,
+          "height": 711
+        },
+        "dongbaek.envelope": {
+          "alt": "접힌 종이 봉투",
+          "x": 520,
+          "y": 274,
+          "width": 488,
+          "height": 435
+        },
+        "dongbaek.film-can": {
+          "alt": "파란 띠를 두른 둥근 필름 통",
+          "x": 1028,
+          "y": 185,
+          "width": 502,
+          "height": 620
+        }
+      }
+    }
+  }
+}
