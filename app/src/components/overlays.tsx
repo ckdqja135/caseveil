@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, type PointerEvent } from 'react'
 import { alibiFor, nextAlibi, questionsFor, search, visibleEdges } from '../game/progress'
 import type { Anchor } from './anchor'
 import { resolveImage } from '../content/assets'
 import { AssetImage, Modal, SheetHead } from './common'
-import { IconCheck } from './icons'
+import { IconCheck, IconSearch } from './icons'
+import { lensBackground } from './lens'
 import { useImages } from './prefs'
 import { useReader } from './ReaderContext'
 import { EvidenceBlock, Face } from './Thread'
@@ -120,17 +121,78 @@ export function NodeCard({ id, anchor }: { id: string; anchor?: Anchor }) {
 }
 
 /** A scene or clue picture at full size. Board regions keep their own aspect ratio. */
+const LENS = 90 // magnifier radius in screen pixels
+
 export function ImageViewer({ id }: { id: string }) {
   const { close } = useReader()
+  const [magnify, setMagnify] = useState(true)
+  const [zoom, setZoom] = useState(3)
+  const [lens, setLens] = useState<{ x: number; y: number; w: number; h: number; touch: boolean } | null>(null)
   const img = resolveImage(id)
   if (!img) return null
   const frame = img.kind === 'sprite' ? { width: `min(92vw, 960px, calc(74vh * ${img.width / img.height}))` } : undefined
+
+  const track = (e: PointerEvent<HTMLDivElement>) => {
+    if (!magnify) return
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - box.left
+    const y = e.clientY - box.top
+    if (x < 0 || y < 0 || x > box.width || y > box.height) return setLens(null)
+    setLens({ x, y, w: box.width, h: box.height, touch: e.pointerType !== 'mouse' })
+  }
+
   return (
     <Modal label={`${img.alt} 크게 보기`} onClose={close} className="viewer">
       <SheetHead title={img.alt} onClose={close} />
+      <div className="viewer-tools">
+        <button
+          type="button"
+          className={`chip ${magnify ? 'ink' : ''}`}
+          aria-pressed={magnify}
+          onClick={() => {
+            setMagnify(!magnify)
+            setLens(null)
+          }}
+        >
+          <IconSearch /> 돋보기
+        </button>
+        {magnify &&
+          [2, 3, 4].map((z) => (
+            <button
+              key={z}
+              type="button"
+              className={`chip ${zoom === z ? 'ink' : ''}`}
+              aria-pressed={zoom === z}
+              onClick={() => setZoom(z)}
+            >
+              {z}배
+            </button>
+          ))}
+        {magnify && <small>그림 위에 올리거나 손가락으로 끌어 보세요</small>}
+      </div>
       <div className="viewer-b">
-        <div className="viewer-frame" style={frame}>
+        <div
+          className={`viewer-frame ${magnify ? 'magnifying' : ''}`}
+          style={frame}
+          onPointerDown={track}
+          onPointerMove={track}
+          onPointerLeave={() => setLens(null)}
+          onPointerUp={(e) => e.pointerType !== 'mouse' && setLens(null)}
+        >
           <AssetImage id={id} className="viewer-img" />
+          {magnify && lens && (
+            <span
+              className="lens"
+              style={{
+                left: lens.x - LENS,
+                // Under a finger the lens floats above it so the finger doesn't cover it.
+                top: lens.touch ? lens.y - LENS * 2.3 : lens.y - LENS,
+                width: LENS * 2,
+                height: LENS * 2,
+                ...lensBackground(img, lens.w, lens.h, lens.x, lens.y, zoom, LENS),
+              }}
+            />
+          )}
         </div>
       </div>
     </Modal>
