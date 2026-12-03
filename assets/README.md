@@ -1,6 +1,6 @@
 # Caseveil 이미지 에셋
 
-기본 ImageGen으로 생성한 PNG 50장을 담았다. [UI 이미지 매니페스트](ui-assets.json)에서 대본에 적힌 이미지 ID를 찾을 수 있다.
+기본 ImageGen으로 생성·편집한 PNG 51장을 담았다. [UI 이미지 매니페스트](ui-assets.json)에서 대본에 적힌 이미지 ID를 찾을 수 있다.
 
 - `images`의 장소 이미지는 단독 PNG다. `file`은 매니페스트 파일의 디렉터리를 기준으로 한 경로다.
 - `atlases`에는 인물 보드와 소품 보드가 있다. 개별 용의자 초상 52개와 소품 39개를 ID로 찾아 필요한 영역만 표시한다. 각 `x`, `y`, `width`, `height`는 원본 PNG의 왼쪽 위를 기준으로 한 픽셀 좌표다.
@@ -208,3 +208,9 @@ Original Caseveil Korean mystery game wide 3:2 props asset. Three distinct objec
 ### `snowlodge/victim.png`
 
 Original Caseveil Korean mystery game wide 3:2 victim asset. Living portrait of a fictional Korean male mountain archives researcher in his late forties, tousled black hair, dark navy wool shirt and a faded silver-gray scarf, steady eyes, against softly blurred maps inside a winter mountain lodge, no blood. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.
+
+### `archive/inspection-first.png`
+
+A1의 19시 22분 자동 점검 사진. `archive/scene.png`를 편집 대상으로, `archive/props.png`의 음반을 형태 참고로 사용했다.
+
+Use case: precise-object-edit. Produce the first automated display-inspection photo for the original Caseveil mystery game. Image 1 is the edit target showing the empty circular cradle in the archive listening room. Image 2 is a reference only for the transparent chipped disc on its left; never copy the image-2 composition or its other items. Add exactly one thin clear glass audio disc with a small center hole, seated flat in the existing bronze circular cradle in image 1. It must be visibly glass, with a controlled pale reflection and one small semicircular crescent or scallop chip in the outer glass rim at approximately the upper-right as seen in the photo. The chip is negative space in the glass edge, not a drawn crescent symbol. Make it possible to see the notch when inspecting the full-size picture, without enlarging or highlighting it out of proportion. Preserve the entire camera angle, composition, cradle, headphones, lamp and surrounding dusky listening room as closely as possible so this is recognizably the same fixed inspection camera. Subtle amber reflections are fine. Do not add a person, letters, labels, UI, arrows, timestamps or watermarks. Match aspect ratio and existing hand-painted editorial style.

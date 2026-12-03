@@ -4,6 +4,10 @@
       "file": "archive/scene.png",
       "alt": "빈 음반 받침대가 놓인 청음실"
     },
+    "archive.inspection-first": {
+      "file": "archive/inspection-first.png",
+      "alt": "받침대에 유리 음반이 놓인 첫 자동 점검 사진"
+    },
     "archive.reception": {
       "file": "archive/reception.png",
       "alt": "영수증 프린터와 대기 의자가 있는 기록관 접수대"
