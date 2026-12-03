@@ -1,9 +1,9 @@
 # Caseveil 이미지 에셋
 
-기본 ImageGen으로 생성한 PNG 35장을 담았다. [UI 이미지 매니페스트](ui-assets.json)에서 대본에 적힌 이미지 ID를 찾을 수 있다.
+기본 ImageGen으로 생성한 PNG 50장을 담았다. [UI 이미지 매니페스트](ui-assets.json)에서 대본에 적힌 이미지 ID를 찾을 수 있다.
 
 - `images`의 장소 이미지는 단독 PNG다. `file`은 매니페스트 파일의 디렉터리를 기준으로 한 경로다.
-- `atlases`에는 인물 보드와 소품 보드가 있다. 개별 초상 40개와 소품 30개를 ID로 찾아 필요한 영역만 표시한다. 각 `x`, `y`, `width`, `height`는 원본 PNG의 왼쪽 위를 기준으로 한 픽셀 좌표다.
+- `atlases`에는 인물 보드와 소품 보드가 있다. 개별 용의자 초상 52개와 소품 39개를 ID로 찾아 필요한 영역만 표시한다. 각 `x`, `y`, `width`, `height`는 원본 PNG의 왼쪽 위를 기준으로 한 픽셀 좌표다.
 - 잘라 표시할 때는 프레임을 영역의 종횡비로 만들고 바깥을 숨긴다. 프레임 폭을 영역 폭으로 나눈 배율을 원본 폭·높이와 좌표에 모두 적용한다. 보드 전체를 그 크기로 표시한 뒤 왼쪽으로 `x × 배율`, 위로 `y × 배율`만큼 이동한다. 인물 목록과 관계도에는 정사각형 프레임을 원형으로 가려 사용한다.
 - 단서 카드에는 해당 소품 영역만 표시한다. 카드의 시각, 영수증 문구, 출입 기록은 시나리오 텍스트로 렌더링한다.
 
@@ -148,3 +148,63 @@ Original Caseveil mystery game bitmap asset props, wide 3:2. Three objects, one 
 ### `dongbaek/victim.png`
 
 Original Caseveil mystery game bitmap asset victim, wide 3:2. Single centered shoulder-up portrait of an entirely fictional Korean male neighborhood cinema proprietor in his early sixties, short gray hair, faintly tired eyes and a warm modest expression, wearing a brown corduroy jacket with an olive cardigan, against the softly blurred amber interior of a local single-screen theater, dignified quietly observant mood, no text. Restrained hand-painted editorial digital illustration, tactile fine paper grain, muted amber, dark teal and burgundy, realistic natural light and proportions, no logos or watermarks.
+
+### `seedhouse/scene.png`
+
+Original Caseveil role-playing mystery asset, wide 3:2. Empty municipal seed-conservation greenhouse at night, winter mist outside tall multipane glass, raised nursery tables with dried winter plants, a plain white specimen envelope lying on a wood-and-metal transfer table, muted green tile, warm late-night desk lamp, a dark tipped empty seedling tote on the floor in background. No people, no injuries, no blood. Wide interior establishment. Restrained hand-painted editorial digital illustration, tactile paper grain, realistic proportions, dusky greenhouse greens and soft winter amber. No logos, watermarks, legible text, or graphic content.
+
+### `seedhouse/workroom.png`
+
+Original Caseveil role-playing mystery asset, wide 3:2. Quiet sorting and packing workroom attached to an old Korean seed-conservation greenhouse, wooden drawer cabinets with small cream blank labels, bundle of kraft specimen envelopes on a large muted teal workshop table, cold mist beyond a narrow frosted window. Warm brass work light, empty room, no text. Restrained hand-painted editorial digital illustration, tactile paper grain, realistic proportions, dusky greenhouse greens and soft winter amber. No logos, watermarks, legible text, or graphic content.
+
+### `seedhouse/victim.png`
+
+Original Caseveil role-playing mystery asset, wide 3:2. Calm shoulder-up portrait of a fictional Korean male municipal seed bank director in his late fifties, rectangular dark glasses, black hair with gray sides, dark olive cardigan and cream collared shirt, soft out of focus potted winter plants visible behind him. Mild, serious expression, no text. Restrained hand-painted editorial digital illustration, tactile paper grain, realistic proportions, dusky greenhouse greens and soft winter amber. No logos, watermarks, legible text, or graphic content.
+
+### `seedhouse/cast.png`
+
+Original Caseveil role-playing mystery asset, wide 3:2. Four equally wide vertical portrait panels side by side, strict left to right, all fictional Korean adults: woman purchasing coordinator early forties with shoulder-length black hair and brick-red wool coat; man greenhouse engineer late forties with close-cut dark hair and charcoal blue coverall; woman seed research custodian early thirties with blunt ponytail and sage cardigan; woman night handover supervisor late thirties with a neat asymmetrical bob and warm camel work jacket. Calm natural expressions and equal emphasis, face centered horizontally within each panel and about a third from top. Restrained hand-painted editorial digital illustration, tactile paper grain, realistic proportions, dusky greenhouse greens and soft winter amber. No logos, watermarks, legible text, or graphic content.
+
+### `seedhouse/props.png`
+
+Original Caseveil role-playing mystery asset, wide 3:2. Three equally sized separated columns, one object per column. Left, a neatly folded white paper specimen envelope with a pale blue single circle ink mark, no writing; center, a simple olive green canvas equipment folio with two brass fasteners; right, a cream maintenance time slip held by a small wood clipboard, abstract blank lines, no writing. Each object fully inside its own column. Restrained hand-painted editorial digital illustration, tactile paper grain, realistic proportions, dusky greenhouse greens and soft winter amber. No logos, watermarks, legible text, or graphic content.
+
+### `station/scene.png`
+
+Original Caseveil mystery game asset in wide 3:2. Empty archive room inside a small decommissioned Korean provincial railway station converted into a community memory museum. Dark green glazed wall tiles, three slim vertical window panes and one small cobalt triangular ceramic room marker near the upper right wall. Wood sorting desk, old paper ticket ledgers, one muted green canvas edge at the desk. Winter dusk through glass, kind low amber lamp. No people, no injuries, no blood. Restrained hand-painted editorial digital illustration, tactile paper grain, muted green, indigo blue, and winter amber, realistic proportions. No brands, logos, watermarks, or legible text.
+
+### `station/office.png`
+
+Original Caseveil mystery game asset in wide 3:2. Empty restored ticket office in the same small Korean decommissioned station museum. Ticket window with two wide horizontal compartments and a small cobalt square ceramic marker, amber brass desk light, varnished wooden ticket counter, dark green baseboards, quiet winter evening. No people, no readable words. Restrained hand-painted editorial digital illustration, tactile paper grain, muted green, indigo blue, and winter amber, realistic proportions. No brands, logos, watermarks, or legible text.
+
+### `station/cast.png`
+
+Original Caseveil mystery game asset in wide 3:2. Four evenly sized full-height portrait panels side by side in strict order, heads centered horizontally within their own panels about a third from top, Korean fictional adults equally sympathetic: first woman audio storyteller early thirties with cropped dark bob and deep olive corduroy jacket; second man restoration assistant late twenties with soft wave hair and maroon work apron over dark shirt; third man documentary photographer early forties with short parted hair, camera shoulder strap, muted blue field jacket; fourth woman archive curator mid forties with tied dark hair and camel knit jacket. Neutral natural poses. Restrained hand-painted editorial digital illustration, tactile paper grain, muted green, indigo blue, and winter amber, realistic proportions. No brands, logos, watermarks, or legible text.
+
+### `station/props.png`
+
+Original Caseveil mystery game asset in wide 3:2. Three equal vertical tabletop sections and exactly one independent object centered within each section, from left to right: small sample of torn muted green canvas with one coarse loose thread; ivory note with a very simple illustration of three parallel upright bars beside a tiny cobalt triangle, no text; old dull brass ticket clip with two folded cream slips behind it, no words. Each object fully inside its own third. Top-down quiet flat lay. Restrained hand-painted editorial digital illustration, tactile paper grain, muted green, indigo blue, and winter amber, realistic proportions. No brands, logos, watermarks, or legible text.
+
+### `station/victim.png`
+
+Original Caseveil mystery game asset in wide 3:2. Fictional Korean woman community oral-history archivist in her early forties, steady gentle gaze, shoulder-length dark hair and charcoal eggplant coat over cream knit scarf, in a railway station archive with softly blurred green wall tiles and dusk through glass. Portrait of the living fictional character, no injuries or blood. Restrained hand-painted editorial digital illustration, tactile paper grain, muted green, indigo blue, and winter amber, realistic proportions. No brands, logos, watermarks, or legible text.
+
+### `snowlodge/scene.png`
+
+Original Caseveil Korean mystery game wide 3:2 scene asset. Empty reading room in a fictional Korean mountain lodge during a snowstorm at night, pine walls, one large wooden map table, faded winter route maps, folded red fabric map cover and off-white ceramic teacup, frost on window, a small warm lamp. Interior only, no people, no blood, no injuries. Wide cinematic framing. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.
+
+### `snowlodge/lobby.png`
+
+Original Caseveil Korean mystery game wide 3:2 lobby asset. Quiet common room in the same Korean mountain lodge after a blizzard closes the paths, wool coats hanging by the vestibule, a timber bench with folded blankets, old displays of mountain photographs without text, wooden beams, warm amber against the cold blue snow visible out of the multipane window. Empty room, wide picture. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.
+
+### `snowlodge/cast.png`
+
+Original Caseveil Korean mystery game wide 3:2 cast asset. Four equal full-height editorial portrait strips from edge to edge, each face horizontally centered in its own strip about a third down from top, all fictional Korean adults, strict left to right: man mountain guide in his fifties with silver at temples and burgundy fleece vest; woman local records worker early forties with straight dark hair and charcoal wool cardigan; woman exhibit planner early thirties with cropped hair and mustard-brown canvas overshirt; man cooperative administrative clerk around forty with thin square glasses and dark forest-green knit jacket. Equally expressive calm neutral portraits. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.
+
+### `snowlodge/props.png`
+
+Original Caseveil Korean mystery game wide 3:2 props asset. Three distinct objects each inside its own equal-width third of a warm gray still-life table. Left an old red folded cloth cover for a large map. Middle two small rectangular translucent phosphorescent bookmark tabs, one teal with two narrow raised stripes and a small square notch, one pale lilac with a single broad embossed round motif on darker slate backing. Right a small heavy brown cardboard folder tied with neat string and a blank cream label. Top-down graphic but realistically painted as objects, no words, no numbers. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.
+
+### `snowlodge/victim.png`
+
+Original Caseveil Korean mystery game wide 3:2 victim asset. Living portrait of a fictional Korean male mountain archives researcher in his late forties, tousled black hair, dark navy wool shirt and a faded silver-gray scarf, steady eyes, against softly blurred maps inside a winter mountain lodge, no blood. Restrained hand-painted editorial digital illustration, fine tactile paper grain, natural proportions, snowy light blue outside and warm timber indoors, no logos, violence, watermarks, or legible text.

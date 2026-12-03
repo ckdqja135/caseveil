@@ -59,6 +59,42 @@
     "dongbaek.victim": {
       "file": "dongbaek/victim.png",
       "alt": "동백극장 객석을 배경으로 한 극장주 기태문의 초상"
+    },
+    "seedhouse.scene": {
+      "file": "seedhouse/scene.png",
+      "alt": "바닥에 쓰러진 빈 바구니와 흰 봉투가 놓인 종자 온실 북쪽 포장 통로"
+    },
+    "seedhouse.workroom": {
+      "file": "seedhouse/workroom.png",
+      "alt": "종자 보관 봉투와 서랍장이 있는 온실 선별실"
+    },
+    "seedhouse.victim": {
+      "file": "seedhouse/victim.png",
+      "alt": "온실을 배경으로 한 온실장 송기담의 초상"
+    },
+    "station.scene": {
+      "file": "station/scene.png",
+      "alt": "세로 창 세 칸이 있고 벽에 파란 삼각 도기 표식을 단 폐역 기록실"
+    },
+    "station.office": {
+      "file": "station/office.png",
+      "alt": "가로 매표창과 파란 네모 표식이 있는 옛 매표실"
+    },
+    "station.victim": {
+      "file": "station/victim.png",
+      "alt": "폐역의 승강장을 배경으로 한 기록 담당 주은샘의 초상"
+    },
+    "snowlodge.scene": {
+      "file": "snowlodge/scene.png",
+      "alt": "눈 내리는 창과 붉은 지도 덮개가 놓인 흰등산장 서쪽 열람실"
+    },
+    "snowlodge.lobby": {
+      "file": "snowlodge/lobby.png",
+      "alt": "눈 덮인 산길이 창 너머로 보이는 흰등산장 로비"
+    },
+    "snowlodge.victim": {
+      "file": "snowlodge/victim.png",
+      "alt": "산악 지도를 배경으로 한 기록 연구자 차이준의 초상"
     }
   },
   "atlases": {
@@ -689,6 +725,195 @@
           "y": 185,
           "width": 502,
           "height": 620
+        }
+      }
+    },
+    "seedhouse.cast": {
+      "file": "seedhouse/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "seedhouse.yun-miram": {
+          "alt": "윤미람",
+          "x": 33,
+          "y": 116,
+          "width": 320,
+          "height": 320
+        },
+        "seedhouse.baek-mujin": {
+          "alt": "백무진",
+          "x": 420,
+          "y": 109,
+          "width": 320,
+          "height": 320
+        },
+        "seedhouse.jeon-seoyul": {
+          "alt": "전서율",
+          "x": 805,
+          "y": 120,
+          "width": 320,
+          "height": 320
+        },
+        "seedhouse.do-hagyeong": {
+          "alt": "도하경",
+          "x": 1191,
+          "y": 121,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "seedhouse.props": {
+      "file": "seedhouse/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "seedhouse.envelope": {
+          "alt": "파란 원 표시가 있는 흰색 종자 인계 봉투",
+          "x": 16,
+          "y": 225,
+          "width": 483,
+          "height": 522
+        },
+        "seedhouse.folio": {
+          "alt": "황동 단추 둘이 달린 초록색 장비 기록철",
+          "x": 519,
+          "y": 149,
+          "width": 501,
+          "height": 695
+        },
+        "seedhouse.checklist": {
+          "alt": "나무 판에 끼운 설비 점검표",
+          "x": 1035,
+          "y": 125,
+          "width": 490,
+          "height": 732
+        }
+      }
+    },
+    "station.cast": {
+      "file": "station/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "station.i-jagyeong": {
+          "alt": "이자경",
+          "x": 30,
+          "y": 130,
+          "width": 320,
+          "height": 320
+        },
+        "station.bae-suhyeon": {
+          "alt": "배수현",
+          "x": 407,
+          "y": 121,
+          "width": 320,
+          "height": 320
+        },
+        "station.hwang-hyeondo": {
+          "alt": "황현도",
+          "x": 805,
+          "y": 117,
+          "width": 320,
+          "height": 320
+        },
+        "station.seo-garam": {
+          "alt": "서가람",
+          "x": 1186,
+          "y": 128,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "station.props": {
+      "file": "station/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "station.canvas": {
+          "alt": "끝에서 굵은 실 한 올이 풀린 초록 캔버스 견본",
+          "x": 38,
+          "y": 241,
+          "width": 428,
+          "height": 563
+        },
+        "station.window-marker": {
+          "alt": "세로 창 세 칸과 파란 삼각 도기 표식을 옮긴 스케치",
+          "x": 526,
+          "y": 200,
+          "width": 470,
+          "height": 593
+        },
+        "station.ticket-clip": {
+          "alt": "접은 종이를 물고 있는 황동 문서 고리",
+          "x": 1040,
+          "y": 226,
+          "width": 459,
+          "height": 510
+        }
+      }
+    },
+    "snowlodge.cast": {
+      "file": "snowlodge/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "snowlodge.jo-jiwan": {
+          "alt": "조지완",
+          "x": 31,
+          "y": 124,
+          "width": 320,
+          "height": 320
+        },
+        "snowlodge.jeong-yudam": {
+          "alt": "정유담",
+          "x": 411,
+          "y": 151,
+          "width": 320,
+          "height": 320
+        },
+        "snowlodge.gwak-eunchae": {
+          "alt": "곽은채",
+          "x": 804,
+          "y": 137,
+          "width": 320,
+          "height": 320
+        },
+        "snowlodge.gang-jaebin": {
+          "alt": "강재빈",
+          "x": 1186,
+          "y": 120,
+          "width": 320,
+          "height": 320
+        }
+      }
+    },
+    "snowlodge.props": {
+      "file": "snowlodge/props.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "snowlodge.red-map": {
+          "alt": "붉은색 천 지도 덮개",
+          "x": 19,
+          "y": 248,
+          "width": 499,
+          "height": 674
+        },
+        "snowlodge.tabs": {
+          "alt": "청록색 두 줄과 네모 홈 표식, 연보라색 원 표식",
+          "x": 552,
+          "y": 292,
+          "width": 455,
+          "height": 569
+        },
+        "snowlodge.folder": {
+          "alt": "끈이 둘러진 산장 인계 문서철",
+          "x": 1028,
+          "y": 282,
+          "width": 500,
+          "height": 624
         }
       }
     }
