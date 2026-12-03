@@ -1410,6 +1410,15 @@ dialog {
     display: none;
   }
 
+  .pill.img-pill {
+    display: inline-flex;
+    padding: 0 9px;
+  }
+
+  .img-pill span {
+    display: none;
+  }
+
   .model .sub {
     display: none;
   }
@@ -1483,4 +1492,76 @@ dialog {
   padding: 0;
   background: none;
   font-size: 13.5px;
+}
+
+/* alibi gate before naming a suspect */
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chip:disabled:hover {
+  background: none;
+}
+
+.img-pill[aria-pressed='true'] {
+  background: var(--chip);
+}
+
+.img-pill[aria-pressed='false'] {
+  color: var(--faint);
+}
+
+.img-pill[aria-pressed='false'] svg {
+  opacity: 0.6;
+}
+
+/* chapter and alibi endings: "… 끝." then a pill onward */
+
+.end-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.end-block > b {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.card-q .end-line {
+  margin-top: 6px;
+}
+
+.next-alibi {
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: 6px;
+  padding: 0 12px;
+  background: var(--pop);
+  font-size: 13px;
+}
+
+.a .synopsis {
+  margin-top: 10px;
+}
+
+.node b,
+.node small {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--pop);
 }

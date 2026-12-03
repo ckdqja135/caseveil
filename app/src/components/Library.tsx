@@ -3,9 +3,10 @@ import { cases } from '../content'
 import type { CaseData } from '../content/types'
 import { loadProgress, recentSlugs } from '../game/storage'
 import { AssetImage } from './common'
-import { IconSearch, IconUp } from './icons'
+import { IconUp } from './icons'
 import { BossButton } from './BossButton'
-import { RecentList, ShelfLink, Shell } from './Shell'
+import { useImages } from './prefs'
+import { RecentList, Shell, TopNav } from './Shell'
 
 function status(c: CaseData) {
   const p = loadProgress(c)
@@ -40,6 +41,7 @@ function Resume() {
 
 export function Library() {
   const [query, setQuery] = useState('')
+  const { images } = useImages()
   const q = query.trim()
   const shown = cases.filter((c) => !q || c.title.includes(q) || c.place.name.includes(q))
 
@@ -55,13 +57,7 @@ export function Library() {
         </>
       }
       nav={
-        <>
-          <ShelfLink />
-          <button type="button" className="nav-item" onClick={() => document.getElementById('q')?.focus()}>
-            <IconSearch />
-            <span>사건 찾기</span>
-          </button>
-        </>
+        <TopNav onSearch={() => document.getElementById('q')?.focus()} />
       }
       side={<RecentList />}
       composer={
@@ -87,14 +83,17 @@ export function Library() {
             const st = status(c)
             return (
               <a key={c.slug} className="book-card" href={`#/case/${c.slug}`}>
-                <span className="cv">
-                  {c.coverImageId && <AssetImage id={c.coverImageId} />}
-                  <span className="fame">{c.place.name}</span>
-                </span>
+                {images && (
+                  <span className="cv">
+                    {c.coverImageId && <AssetImage id={c.coverImageId} />}
+                    <span className="fame">{c.place.name}</span>
+                  </span>
+                )}
                 <span className="meta">
                   <b>{c.title}</b>
                   <small>
-                    사건 {c.number} · {c.duration} · {c.level}
+                    사건 {c.number} · {images ? '' : `${c.place.name} · `}
+                    {c.duration} · {c.level}
                   </small>
                   <span className={`st ${st.on ? 'on' : ''}`}>{st.text}</span>
                 </span>

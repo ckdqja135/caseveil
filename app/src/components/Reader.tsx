@@ -3,19 +3,20 @@ import type { CaseData } from '../content/types'
 import { chapterById, type Action, type Progress } from '../game/progress'
 import { useStoredFlag } from '../game/storage'
 import { anchorOf } from './anchor'
-import { IconCards, IconChevron, IconMap, IconSearch, IconUp } from './icons'
+import { IconCards, IconChevron, IconImage, IconMap, IconUp } from './icons'
 import { ChapterMenu, CharacterCard, EvidenceList, EvidenceSheet, NodeCard, SearchSheet } from './overlays'
 import { ReaderContext, useReader, type Overlay, type ReaderApi } from './ReaderContext'
 import { RelationMap } from './RelationMap'
 import { useBoss } from './boss'
+import { useImages } from './prefs'
 import { BossButton } from './BossButton'
-import { RecentList, ShelfLink, Shell } from './Shell'
+import { RecentList, Shell, TopNav } from './Shell'
 import { ChapterThread, EndingThread, Face, PovChoice } from './Thread'
 
 function OverlayView({ overlay }: { overlay: Overlay }) {
   switch (overlay.type) {
     case 'character':
-      return <CharacterCard id={overlay.id} anchor={overlay.anchor} />
+      return <CharacterCard id={overlay.id} anchor={overlay.anchor} initial={overlay.show} />
     case 'node':
       return <NodeCard id={overlay.id} anchor={overlay.anchor} />
     case 'evidence':
@@ -77,7 +78,8 @@ function ChapterList() {
 export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progress; dispatch: Dispatch<Action> }) {
   const [stack, setStack] = useState<Overlay[]>([])
   const { boss } = useBoss()
-  const [faces, setFaces] = useStoredFlag('faces', true)
+  const { images, setImages } = useImages()
+  const [faceSetting, setFaces] = useStoredFlag('faces', true)
   // The in-chapter find box belongs to one chapter and empties when the chapter changes.
   const [findState, setFindState] = useState({ chapter: progress.current, text: '', hit: 0 })
   const sameChapter = findState.chapter === progress.current
@@ -99,11 +101,11 @@ export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progr
         setStack([])
         dispatch({ type: 'goto', chapterId })
       },
-      faces,
+      faces: faceSetting && images,
       setFaces,
       find,
     }),
-    [c, progress, dispatch, faces, setFaces, find],
+    [c, progress, dispatch, faceSetting, images, setFaces, find],
   )
 
   useEffect(() => {
@@ -133,11 +135,7 @@ export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progr
         footNote={pov ? `${pov.name} 시점` : '시점 고르는 중'}
         nav={
           <>
-            <ShelfLink />
-            <button type="button" className="nav-item" onClick={() => api.open({ type: 'search' })}>
-              <IconSearch />
-              <span>본문 검색</span>
-            </button>
+            <TopNav onSearch={() => api.open({ type: 'search' })} />
             <button type="button" className="nav-item" onClick={() => api.open({ type: 'map' })}>
               <IconMap />
               <span>인물 관계도</span>
@@ -173,12 +171,22 @@ export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progr
                 className="pill"
                 onClick={(e) => api.open({ type: 'character', id: pov.id, anchor: anchorOf(e.currentTarget) })}
               >
-                {faces && <Face characterId={pov.id} size={20} />}
+                {api.faces && <Face characterId={pov.id} size={20} />}
                 {pov.name} 시점
               </button>
             )}
             <button type="button" className="icon-btn" onClick={() => api.open({ type: 'map' })} aria-label="인물 관계도">
               <IconMap size={20} />
+            </button>
+            <button
+              type="button"
+              className="pill img-pill"
+              aria-pressed={images}
+              onClick={() => setImages(!images)}
+              title={images ? '이미지 끄기' : '이미지 켜기'}
+            >
+              <IconImage />
+              <span>이미지 보기</span>
             </button>
             <BossButton />
           </>
@@ -212,7 +220,9 @@ export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progr
       </Shell>
       {/* Hidden while the work screen is up, and back as they were afterwards. */}
       {!boss &&
-        stack.map((overlay, i) => <OverlayView key={`${i}-${overlay.type}`} overlay={overlay} />)}
+        stack.map((overlay, i) => (
+          <OverlayView key={`${i}-${overlay.type}-${'id' in overlay ? overlay.id : ''}`} overlay={overlay} />
+        ))}
     </ReaderContext.Provider>
   )
 }

@@ -81,11 +81,18 @@ export function Modal({
   const anchorRef = useRef(anchor) // fixed for the life of the popover
   useLayoutEffect(() => {
     const dialog = ref.current!
+    const anchor = anchorRef.current
     dialog.showModal()
-    if (anchorRef.current) placeAt(dialog, anchorRef.current)
+    if (anchor) placeAt(dialog, anchor)
+    // A popover keeps beside its anchor and inside the screen as its content grows.
+    const resize = anchor ? new ResizeObserver(() => placeAt(dialog, anchor)) : null
+    resize?.observe(dialog)
     // showModal() moves focus to the first control unless told otherwise.
     dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
-    return () => dialog.close()
+    return () => {
+      resize?.disconnect()
+      dialog.close()
+    }
   }, [])
   return (
     <dialog

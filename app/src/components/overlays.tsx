@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { alibiFor, questionsFor, search, visibleEdges } from '../game/progress'
+import { alibiFor, nextAlibi, questionsFor, search, visibleEdges } from '../game/progress'
 import type { Anchor } from './anchor'
 import { AssetImage, Modal, SheetHead } from './common'
 import { IconCheck } from './icons'
+import { useImages } from './prefs'
 import { useReader } from './ReaderContext'
 import { EvidenceBlock, Face } from './Thread'
 
-export function CharacterCard({ id, anchor }: { id: string; anchor?: Anchor }) {
-  const { c, progress, dispatch, close, faces, setFaces } = useReader()
-  const [show, setShow] = useState<'alibi' | 'questions' | null>(null)
+export function CharacterCard({ id, anchor, initial }: { id: string; anchor?: Anchor; initial?: 'alibi' }) {
+  const { c, progress, dispatch, close, replace, faces, setFaces } = useReader()
+  const { images } = useImages()
+  const [show, setShow] = useState<'alibi' | 'questions' | null>(initial ?? null)
   const ch = c.characters.find((x) => x.id === id)!
   const alibi = alibiFor(c, progress, id)
   const questions = questionsFor(c, progress, id)
@@ -28,11 +30,19 @@ export function CharacterCard({ id, anchor }: { id: string; anchor?: Anchor }) {
         className="card-btn"
         disabled={!alibi}
         aria-expanded={show === 'alibi'}
-        onClick={() => setShow(show === 'alibi' ? null : 'alibi')}
+        onClick={() => {
+          setShow(show === 'alibi' ? null : 'alibi')
+          dispatch({ type: 'readAlibi', characterId: id })
+        }}
       >
-        {alibi ? '이 인물의 알리바이 읽기' : '알리바이 · 첫 진술 뒤'}
+        {!alibi ? '알리바이 · 첫 진술 뒤' : progress.alibisRead.includes(id) ? '알리바이 · 읽음 ✓' : '이 인물의 알리바이 읽기'}
       </button>
-      {show === 'alibi' && alibi && <p className="card-q">{alibi}</p>}
+      {show === 'alibi' && alibi && (
+        <AlibiEnd id={id} text={alibi} onNext={(next) => {
+          dispatch({ type: 'readAlibi', characterId: next })
+          replace({ type: 'character', id: next, anchor, show: 'alibi' })
+        }} />
+      )}
 
       <button
         type="button"
@@ -59,27 +69,48 @@ export function CharacterCard({ id, anchor }: { id: string; anchor?: Anchor }) {
       >
         {isPov ? '지금 이 인물 시점으로 읽는 중' : '이 인물 시점으로 읽기'}
       </button>
-      <button type="button" className="card-face" onClick={() => setFaces(!faces)}>
-        {faces ? '얼굴 그림 끄기' : '얼굴 그림 켜기'}
-      </button>
+      {images && (
+        <button type="button" className="card-face" onClick={() => setFaces(!faces)}>
+          {faces ? '얼굴 그림 끄기' : '얼굴 그림 켜기'}
+        </button>
+      )}
     </Modal>
+  )
+}
+
+/** An alibi, closed the way a chapter ends: "… 끝." and a pill to the next one. */
+function AlibiEnd({ id, text, onNext }: { id: string; text: string; onNext: (next: string) => void }) {
+  const { c, progress } = useReader()
+  const name = (x: string) => c.characters.find((ch) => ch.id === x)!.name
+  const next = nextAlibi(c, progress, id)
+  return (
+    <div className="card-q">
+      <span>{text}</span>
+      <b className="end-line">{name(id)} 알리바이 끝.</b>
+      {next && (
+        <button type="button" className="chip next-alibi" onClick={() => onNext(next)}>
+          다음 알리바이 · {name(next)}
+        </button>
+      )}
+    </div>
   )
 }
 
 /** The venue in the center of the map, or an extra party such as an alias. */
 export function NodeCard({ id, anchor }: { id: string; anchor?: Anchor }) {
   const { c, progress, close } = useReader()
+  const { images } = useImages()
   const node = c.nodes.find((n) => n.id === id)!
   const isPlace = id === c.place.nodeId
   const name = (nodeId: string) => c.nodes.find((n) => n.id === nodeId)?.name ?? nodeId
   const links = isPlace ? [] : visibleEdges(c, progress).filter((e) => e.from === id || e.to === id)
   return (
     <Modal label={node.name} onClose={close} anchor={anchor} className="card">
-      {isPlace && c.place.imageId && <AssetImage id={c.place.imageId} className="card-place" />}
+      {images && isPlace && c.place.imageId && <AssetImage id={c.place.imageId} className="card-place" />}
       <b>{node.name}</b>
       <p>{node.description}</p>
-      {links.map((e) => (
-        <p key={`${e.from}-${e.to}`} className="card-q">
+      {links.map((e, i) => (
+        <p key={`${e.from}-${e.to}-${i}`} className="card-q">
           {name(e.from === id ? e.to : e.from)} · {e.label}
         </p>
       ))}

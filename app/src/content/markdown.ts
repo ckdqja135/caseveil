@@ -76,3 +76,21 @@ export function backtickIds(text: string): string[] {
 export function plainText(paragraph: string[]): string {
   return paragraph.map((l) => l.replace(/^>\s?/, '').trim()).join(' ')
 }
+
+/** Blockquote paragraphs, split at blank lines or at a bare ">" line. Other lines are skipped. */
+export function quoteParagraphs(lines: string[]): string[] {
+  const out: string[] = []
+  let current: string[] = []
+  const flush = () => {
+    if (current.length) out.push(current.join(' '))
+    current = []
+  }
+  for (const raw of lines) {
+    const line = raw.trim()
+    const text = line.replace(/^>\s?/, '').trim()
+    if (!line.startsWith('>') || !text) flush()
+    else current.push(text)
+  }
+  flush()
+  return out
+}

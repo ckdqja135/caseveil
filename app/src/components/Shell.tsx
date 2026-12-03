@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode, type Ref } from 'react'
 import { cases } from '../content'
 import { loadProgress, recentSlugs } from '../game/storage'
-import { IconMenu, IconShelf, IconSidebar, Logo } from './icons'
+import { IconMenu, IconPencil, IconSearch, IconSidebar, Logo } from './icons'
 
 const isNarrow = () => window.matchMedia('(max-width: 820px)').matches
 
@@ -34,12 +34,19 @@ export function RecentList({ currentSlug, currentLabel }: { currentSlug?: string
   )
 }
 
-export function ShelfLink() {
+/** The two menu rows every screen starts with, as in the reference: "새 채팅" goes to the case shelf. */
+export function TopNav({ onSearch }: { onSearch: () => void }) {
   return (
-    <a className="nav-item" href="#/">
-      <IconShelf />
-      <span>사건집</span>
-    </a>
+    <>
+      <a className="nav-item" href="#/">
+        <IconPencil />
+        <span>새 채팅</span>
+      </a>
+      <button type="button" className="nav-item" onClick={onSearch}>
+        <IconSearch />
+        <span>채팅 검색</span>
+      </button>
+    </>
   )
 }
 

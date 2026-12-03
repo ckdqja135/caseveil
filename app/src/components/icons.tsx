@@ -27,15 +27,6 @@ export const Logo = () => (
   </svg>
 )
 
-export const IconShelf = () => (
-  <Icon>
-    <path d="M4 19.5V5a1 1 0 0 1 1-1h3v15.5" />
-    <path d="M8 4h4v15.5" />
-    <path d="m14 5.2 3.6-1 3.3 14.6-3.6.9z" />
-    <path d="M3 20h18" />
-  </Icon>
-)
-
 export const IconSearch = () => (
   <Icon>
     <circle cx="11" cy="11" r="6.5" />
@@ -102,6 +93,14 @@ export const IconBriefcase = () => (
     <rect x="3.5" y="7" width="17" height="12.5" rx="2.5" />
     <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
     <path d="M3.5 12.5h17" />
+  </Icon>
+)
+
+export const IconImage = () => (
+  <Icon size={16}>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <circle cx="9" cy="10" r="1.8" />
+    <path d="m20.5 16-5-5-8.5 8.5" />
   </Icon>
 )
 

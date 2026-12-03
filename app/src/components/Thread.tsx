@@ -1,9 +1,10 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import type { Chapter, Line } from '../content/types'
-import { canSubmit, isChapterComplete, povPassage } from '../game/progress'
+import { canSubmit, isChapterComplete, povPassage, unreadAlibis } from '../game/progress'
 import { useStoredFlag } from '../game/storage'
 import { anchorOf } from './anchor'
 import { AssetImage, Rich } from './common'
+import { useImages } from './prefs'
 import { useReader } from './ReaderContext'
 
 // ---- chat pieces -------------------------------------------------------------
@@ -16,12 +17,24 @@ export function Bubble({ children, turn = false }: { children: ReactNode; turn?:
   )
 }
 
-export function Answer({ title, sub, imageId }: { title: string; sub?: string; imageId?: string | null }) {
+export function Answer({
+  title,
+  sub,
+  imageId,
+  children,
+}: {
+  title: string
+  sub?: string
+  imageId?: string | null
+  children?: ReactNode
+}) {
+  const { images } = useImages()
   return (
     <div className="a">
       <h2>{title}</h2>
       {sub && <p>{sub}</p>}
-      {imageId && <AssetImage id={imageId} className="scene" />}
+      {children}
+      {images && imageId && <AssetImage id={imageId} className="scene" />}
     </div>
   )
 }
@@ -82,7 +95,7 @@ function Say({ line, showRole }: { line: Line; showRole: boolean }) {
           ) : (
             <span className="who-n">{line.speaker}</span>
           )}
-          {showRole && ch && <small>{ch.role}</small>}
+          {faces && showRole && ch && <small>{ch.role}</small>}
         </div>
         <div className="txt">
           <p>
@@ -154,6 +167,7 @@ function FaceTip() {
 
 export function EvidenceBlock({ id }: { id: string }) {
   const { c, find } = useReader()
+  const { images } = useImages()
   const card = c.cards[id]
   const spot = c.chapters.flatMap((ch) => ch.spots).find((s) => s.cardId === id)
   return (
@@ -162,7 +176,7 @@ export function EvidenceBlock({ id }: { id: string }) {
         <span className="ev-id">{id}</span>
         <b>{card.place}</b>
       </div>
-      {spot && spot.imageIds.length > 0 && (
+      {images && spot && spot.imageIds.length > 0 && (
         <div className="ev-imgs">
           {spot.imageIds.map((imageId) => (
             <AssetImage key={imageId} id={imageId} className="ev-img" />
@@ -217,26 +231,37 @@ function Investigation({ chapter }: { chapter: Chapter }) {
   )
 }
 
+/** "제목 끝." and a pill onward, as chapters end in the reference. */
+function EndBlock({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="end-block">
+      <b>{title} 끝.</b>
+      <div className="chip-row">{children}</div>
+    </div>
+  )
+}
+
 function NextChip({ chapter }: { chapter: Chapter }) {
   const { c, progress, dispatch } = useReader()
   const next = c.chapters[c.chapters.indexOf(chapter) + 1]
   if (!next || !isChapterComplete(progress, chapter)) return null
   return (
-    <Chips>
-      <button type="button" className="chip ink" onClick={() => dispatch({ type: 'next' })}>
-        다음 장면 · {next.title}
+    <EndBlock title={chapter.title}>
+      <button type="button" className="chip" onClick={() => dispatch({ type: 'next' })}>
+        다음 장 · {next.title}
       </button>
-    </Chips>
+    </EndBlock>
   )
 }
 
 // ---- submission ---------------------------------------------------------------
 
 function Submission({ chapter }: { chapter: Chapter }) {
-  const { c, progress, dispatch, goto, faces } = useReader()
+  const { c, progress, dispatch, goto, faces, open } = useReader()
   const [hint, setHint] = useState(false)
   const { draft, submitted, endingOpened } = progress
   const suspect = c.characters.find((ch) => ch.id === draft.suspectId)
+  const unread = unreadAlibis(c, progress)
 
   if (submitted) {
     return (
@@ -275,6 +300,27 @@ function Submission({ chapter }: { chapter: Chapter }) {
   return (
     <div className="form">
       <small>누구를 지목할까요?</small>
+      {unread.length > 0 && (
+        <div className="gate">
+          <p>네 사람의 알리바이를 모두 읽어야 범인을 지목할 수 있어요. 남은 사람을 눌러 인물 소개에서 알리바이를 읽어 주세요.</p>
+          <div className="chip-row">
+            {unread.map((id) => {
+              const ch = c.characters.find((x) => x.id === id)!
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className="chip face-chip"
+                  onClick={(e) => open({ type: 'character', id, anchor: anchorOf(e.currentTarget) })}
+                >
+                  {faces && <Face characterId={id} size={22} />}
+                  {ch.name} 알리바이
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
       <div className="chip-row" role="radiogroup" aria-label="지목할 인물">
         {c.characters.map((ch) => (
           <button
@@ -282,6 +328,7 @@ function Submission({ chapter }: { chapter: Chapter }) {
             type="button"
             role="radio"
             aria-checked={draft.suspectId === ch.id}
+            disabled={unread.length > 0}
             className={`chip face-chip ${draft.suspectId === ch.id ? 'ink' : ''}`}
             onClick={() => dispatch({ type: 'editDraft', suspectId: ch.id })}
           >
@@ -305,7 +352,7 @@ function Submission({ chapter }: { chapter: Chapter }) {
         <button
           type="button"
           className="btn-ink"
-          disabled={!canSubmit(progress)}
+          disabled={!canSubmit(c, progress)}
           onClick={() => dispatch({ type: 'submit' })}
         >
           제출 확정
@@ -385,11 +432,11 @@ export function EndingThread() {
       </div>
       <Lines lines={ending.lines} />
       {lastWords && <PovPassage text={lastWords} label="의 마지막 글" />}
-      <Chips>
+      <EndBlock title={c.title}>
         <a className="chip" href="#/">
           사건집으로
         </a>
-      </Chips>
+      </EndBlock>
     </>
   )
 }
@@ -399,12 +446,14 @@ export function PovChoice() {
   return (
     <>
       <Bubble>{c.title} 읽어 줘</Bubble>
-      <Answer
-        title={c.title}
-        sub={`${c.duration} · ${c.level} · 네 사람 중 한 명의 시점으로 읽어요. 읽는 중에도 인물 소개에서 시점을 바꿀 수 있어요.`}
-        imageId={c.coverImageId}
-      />
-      <Chips label="누구의 시점으로 읽을까요?">
+      <Answer title={c.title} sub={`${c.duration} · ${c.level}`} imageId={c.coverImageId}>
+        {c.synopsis.split('\n\n').map((para, i) => (
+          <p key={i} className="synopsis">
+            {para}
+          </p>
+        ))}
+      </Answer>
+      <Chips label="누구의 시점으로 읽을까요? 읽는 중에도 인물 소개에서 시점을 바꿀 수 있어요.">
         {c.characters.map((ch) => (
           <button
             key={ch.id}

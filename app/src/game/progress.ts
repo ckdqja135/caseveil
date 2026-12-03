@@ -7,6 +7,8 @@ export interface Progress {
   /** Chapters reached, in reading order. The ending id is added when it is opened. */
   reached: string[]
   opened: string[]
+  /** Characters whose alibi the reader has opened in their card. */
+  alibisRead: string[]
   draft: { suspectId: string; reasoning: string }
   submitted: boolean
   endingOpened: boolean
@@ -17,6 +19,7 @@ export type Action =
   | { type: 'goto'; chapterId: string }
   | { type: 'next' }
   | { type: 'openCard'; cardId: string }
+  | { type: 'readAlibi'; characterId: string }
   | { type: 'editDraft'; suspectId?: string; reasoning?: string }
   | { type: 'submit' }
   | { type: 'reviseSubmission' }
@@ -28,6 +31,7 @@ export function initialProgress(c: CaseData): Progress {
     current: c.chapters[0].id,
     reached: [],
     opened: [],
+    alibisRead: [],
     draft: { suspectId: '', reasoning: '' },
     submitted: false,
     endingOpened: false,
@@ -48,8 +52,21 @@ export function isMet(p: Progress, condition: string[]): boolean {
   return condition.every((id) => (/-\d\d$/.test(id) ? p.reached.includes(id) : p.opened.includes(id)))
 }
 
-export function canSubmit(p: Progress): boolean {
-  return p.draft.suspectId !== '' && p.draft.reasoning.trim() !== ''
+/** A suspect can be named only after every character's alibi has been read. */
+export function unreadAlibis(c: CaseData, p: Progress): string[] {
+  return c.characters.map((ch) => ch.id).filter((id) => !p.alibisRead.includes(id))
+}
+
+/** Whose alibi to read after this one: the next unread person after them, else simply the next person. */
+export function nextAlibi(c: CaseData, p: Progress, characterId: string): string | null {
+  const ids = c.characters.map((ch) => ch.id)
+  const i = ids.indexOf(characterId)
+  const rotation = [...ids.slice(i + 1), ...ids.slice(0, i)]
+  return rotation.find((id) => !p.alibisRead.includes(id)) ?? ids[i + 1] ?? null
+}
+
+export function canSubmit(c: CaseData, p: Progress): boolean {
+  return unreadAlibis(c, p).length === 0 && p.draft.suspectId !== '' && p.draft.reasoning.trim() !== ''
 }
 
 export function reduce(c: CaseData, p: Progress, a: Action): Progress {
@@ -77,8 +94,12 @@ export function reduce(c: CaseData, p: Progress, a: Action): Progress {
       if (!inReachedChapter || p.opened.includes(a.cardId)) return p
       return { ...p, opened: [...p.opened, a.cardId] }
     }
+    case 'readAlibi':
+      if (!alibiFor(c, p, a.characterId) || p.alibisRead.includes(a.characterId)) return p
+      return { ...p, alibisRead: [...p.alibisRead, a.characterId] }
     case 'editDraft':
       if (p.submitted) return p
+      if (a.suspectId !== undefined && unreadAlibis(c, p).length > 0) return p
       return {
         ...p,
         draft: {
@@ -87,7 +108,7 @@ export function reduce(c: CaseData, p: Progress, a: Action): Progress {
         },
       }
     case 'submit':
-      return canSubmit(p) ? { ...p, submitted: true } : p
+      return canSubmit(c, p) ? { ...p, submitted: true } : p
     case 'reviseSubmission':
       return p.endingOpened ? p : { ...p, submitted: false }
     case 'openEnding': {

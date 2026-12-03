@@ -5,14 +5,22 @@ import { cases } from './index'
 const ID = /^[A-Z](\d+|-\d\d)$/
 
 describe('scenario documents', () => {
-  it('loads all ten cases', () => {
-    expect(cases.map((c) => c.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'])
+  it('loads all thirteen cases', () => {
+    expect(cases.map((c) => c.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'])
   })
 
   for (const c of cases) {
     describe(`${c.number} ${c.title}`, () => {
       const charIds = c.characters.map((ch) => ch.id)
       const chapterIds = new Set(c.chapters.map((ch) => ch.id))
+
+      it('has a public background for the case intro', () => {
+        expect(c.synopsis.length).toBeGreaterThan(40)
+        expect(c.synopsis).not.toMatch(/^>/)
+        const paragraphs = c.synopsis.split('\n\n')
+        expect(paragraphs.length).toBeGreaterThanOrEqual(3)
+        expect(paragraphs.length).toBeLessThanOrEqual(4)
+      })
 
       it('has play time and level', () => {
         expect(c.duration).toMatch(/^약 \d+분$/)

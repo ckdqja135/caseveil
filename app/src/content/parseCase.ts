@@ -4,6 +4,7 @@ import {
   labeled,
   paragraphs,
   plainText,
+  quoteParagraphs,
   section,
   sections,
   tableRows,
@@ -272,6 +273,7 @@ export function parseCase(slug: string, uiText: string, hostText: string): CaseD
   const header = hostLines.find((l) => l.startsWith('진행자'))
   if (!header) throw new Error(`${slug}: missing play-time line`)
   const [, duration = '', level = ''] = header.split(' · ').map((s) => s.trim())
+  const synopsis = quoteParagraphs(section(hostLines, 2, '도입').body).join('\n\n')
 
   return {
     slug,
@@ -279,6 +281,7 @@ export function parseCase(slug: string, uiText: string, hostText: string): CaseD
     title: titleLine.slice(2).split(' · ')[0].trim(),
     duration,
     level,
+    synopsis,
     coverImageId,
     characters,
     chapters,

@@ -4,7 +4,7 @@ import type { Action, Progress } from '../game/progress'
 import type { Anchor } from './anchor'
 
 export type Overlay =
-  | { type: 'character'; id: string; anchor?: Anchor }
+  | { type: 'character'; id: string; anchor?: Anchor; show?: 'alibi' }
   | { type: 'evidence'; id: string }
   | { type: 'evidenceList' }
   | { type: 'node'; id: string; anchor?: Anchor }
@@ -22,7 +22,7 @@ export interface ReaderApi {
   close: () => void
   /** Close every overlay and show a reached chapter. */
   goto: (chapterId: string) => void
-  /** Faces beside dialogue and in cards; the reader can turn them off. */
+  /** Faces beside dialogue and in cards: off when the reader turns faces or all images off. */
   faces: boolean
   setFaces: (on: boolean) => void
   /** Current text of the in-chapter find box. */

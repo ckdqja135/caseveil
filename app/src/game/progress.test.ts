@@ -4,6 +4,7 @@ import { cases } from '../content'
 import {
   alibiFor,
   initialProgress,
+  nextAlibi,
   povPassage,
   questionsFor,
   reduce,
@@ -94,8 +95,42 @@ function finishInvestigation(p: Progress) {
   )
 }
 
-describe('4. 추리 초안과 결말 열기', () => {
+const readAllAlibis = (p: Progress) =>
+  play(p, ...c.characters.map((ch): Action => ({ type: 'readAlibi', characterId: ch.id })))
+
+describe('알리바이를 모두 읽어야 지목', () => {
   const atSubmit = finishInvestigation(atFirstSearch)
+
+  it('points to the next unread alibi, wrapping around', () => {
+    const read = (...ids: string[]) => ({ ...atSubmit, alibisRead: ids })
+    expect(nextAlibi(c, read('A-YC'), 'A-YC')).toBe('A-BI')
+    expect(nextAlibi(c, read('A-YC', 'A-BI'), 'A-OH')).toBe('A-JD')
+    expect(nextAlibi(c, read('A-YC', 'A-BI', 'A-JD', 'A-OH'), 'A-JD')).toBe('A-OH')
+    expect(nextAlibi(c, read('A-YC', 'A-BI', 'A-JD', 'A-OH'), 'A-OH')).toBeNull()
+  })
+
+  it('ignores alibis before the statement chapter', () => {
+    expect(play(start, { type: 'readAlibi', characterId: 'A-BI' }).alibisRead).toEqual([])
+  })
+
+  it('blocks naming a suspect and submitting until all four alibis are read', () => {
+    const threeRead = play(
+      atSubmit,
+      ...['A-YC', 'A-BI', 'A-JD'].map((id): Action => ({ type: 'readAlibi', characterId: id })),
+    )
+    const tried = play(threeRead, { type: 'editDraft', suspectId: 'A-BI', reasoning: '근거' }, { type: 'submit' })
+    expect(tried.draft).toEqual({ suspectId: '', reasoning: '' })
+    expect(tried.submitted).toBe(false)
+    expect(play(threeRead, { type: 'editDraft', reasoning: '초안' }).draft.reasoning).toBe('초안')
+
+    const allRead = play(threeRead, { type: 'readAlibi', characterId: 'A-OH' })
+    const done = play(allRead, { type: 'editDraft', suspectId: 'A-BI', reasoning: '근거' }, { type: 'submit' })
+    expect(done.submitted).toBe(true)
+  })
+})
+
+describe('4. 추리 초안과 결말 열기', () => {
+  const atSubmit = readAllAlibis(finishInvestigation(atFirstSearch))
 
   it('keeps the draft while rereading earlier chapters', () => {
     expect(atSubmit.current).toBe('A-40')

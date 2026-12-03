@@ -104,6 +104,8 @@ export interface CaseData {
   /** From the host script's header line, e.g. "약 35분" and "입문". */
   duration: string
   level: string
+  /** The spoiler-free background read to everyone (host script, "도입 · 전체 공개"). */
+  synopsis: string
   coverImageId: string | null
   characters: Character[]
   chapters: Chapter[]
