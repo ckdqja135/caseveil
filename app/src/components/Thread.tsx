@@ -17,6 +17,27 @@ export function Bubble({ children, turn = false }: { children: ReactNode; turn?:
   )
 }
 
+/** Stands where a picture would be while images are off, with a way back on. */
+function ImagesOffTip({ label = '이미지를 꺼 두었어요.' }: { label?: string }) {
+  const { setImages } = useImages()
+  const { setFaces } = useReader()
+  return (
+    <div className="tip img-off">
+      <span>{label}</span>
+      <button
+        type="button"
+        className="tip-b"
+        onClick={() => {
+          setFaces(true)
+          setImages(true)
+        }}
+      >
+        켜기
+      </button>
+    </div>
+  )
+}
+
 export function Answer({
   title,
   sub,
@@ -34,7 +55,7 @@ export function Answer({
       <h2>{title}</h2>
       {sub && <p>{sub}</p>}
       {children}
-      {images && imageId && <AssetImage id={imageId} className="scene" />}
+      {imageId && (images ? <AssetImage id={imageId} className="scene" /> : <ImagesOffTip />)}
     </div>
   )
 }
@@ -146,10 +167,26 @@ export function PovPassage({ text, label = '의 시점' }: { text: string; label
   )
 }
 
-function FaceTip() {
+/**
+ * Under each chapter heading: a way to turn faces off, and back on once they are off.
+ * With all images off, the image notice offers the way back instead.
+ */
+function FaceTip({ chapterHasImage }: { chapterHasImage: boolean }) {
   const { faces, setFaces } = useReader()
+  const { images } = useImages()
   const [seen, setSeen] = useStoredFlag('face-tip-seen', false)
-  if (!faces || seen) return null
+  if (!images) return chapterHasImage ? null : <ImagesOffTip />
+  if (!faces) {
+    return (
+      <div className="tip">
+        <span>대사 옆 얼굴 그림을 꺼 두었어요.</span>
+        <button type="button" className="tip-b" onClick={() => setFaces(true)}>
+          켜기
+        </button>
+      </div>
+    )
+  }
+  if (seen) return null
   return (
     <div className="tip">
       <span>대사 옆 얼굴 그림은 끌 수 있어요.</span>
@@ -176,6 +213,7 @@ export function EvidenceBlock({ id }: { id: string }) {
         <span className="ev-id">{id}</span>
         <b>{card.place}</b>
       </div>
+      {!images && spot && spot.imageIds.length > 0 && <ImagesOffTip label="사진을 꺼 두었어요." />}
       {images && spot && spot.imageIds.length > 0 && (
         <div className="ev-imgs">
           {spot.imageIds.map((imageId) => (
@@ -365,9 +403,28 @@ function Submission({ chapter }: { chapter: Chapter }) {
 
 // ---- views ----------------------------------------------------------------------
 
+/** "사건 읽어 줘" and the case background; it stays at the top of the first chapter once reading starts. */
+function CaseIntro({ withImage }: { withImage: boolean }) {
+  const { c } = useReader()
+  return (
+    <>
+      <Bubble>{c.title} 읽어 줘</Bubble>
+      <Answer title={c.title} sub={`${c.duration} · ${c.level}`} imageId={withImage ? c.coverImageId : null}>
+        {c.synopsis.split('\n\n').map((para, i) => (
+          <p key={i} className="synopsis">
+            {para}
+          </p>
+        ))}
+      </Answer>
+    </>
+  )
+}
+
 export function ChapterThread({ chapter }: { chapter: Chapter }) {
   const { c, progress } = useReader()
   const pov = povPassage(progress, chapter)
+  const isFirst = chapter === c.chapters[0]
+  const reader = c.characters.find((ch) => ch.id === progress.povId)
   const sub =
     chapter.kind === 'investigation'
       ? `조사 · ${chapter.spots.map((s) => s.place).join(', ')}`
@@ -376,11 +433,18 @@ export function ChapterThread({ chapter }: { chapter: Chapter }) {
         : chapter.meta.join(' · ')
   return (
     <>
-      <Bubble>
-        {c.title} · {chapter.title} 읽어 줘
-      </Bubble>
+      {isFirst && reader ? (
+        <>
+          <CaseIntro withImage={false} />
+          <Bubble turn>{reader.name}의 시점으로 읽어 줘</Bubble>
+        </>
+      ) : (
+        <Bubble>
+          {c.title} · {chapter.title} 읽어 줘
+        </Bubble>
+      )}
       <Answer title={chapter.title} sub={sub} imageId={chapter.imageId} />
-      <FaceTip />
+      <FaceTip chapterHasImage={!!chapter.imageId} />
       <Lines lines={chapter.lines} />
       {chapter.prompt && <Nar text={chapter.prompt} />}
       {chapter.kind === 'investigation' && <Investigation chapter={chapter} />}
@@ -445,14 +509,7 @@ export function PovChoice() {
   const { c, dispatch, faces } = useReader()
   return (
     <>
-      <Bubble>{c.title} 읽어 줘</Bubble>
-      <Answer title={c.title} sub={`${c.duration} · ${c.level}`} imageId={c.coverImageId}>
-        {c.synopsis.split('\n\n').map((para, i) => (
-          <p key={i} className="synopsis">
-            {para}
-          </p>
-        ))}
-      </Answer>
+      <CaseIntro withImage />
       <Chips label="누구의 시점으로 읽을까요? 읽는 중에도 인물 소개에서 시점을 바꿀 수 있어요.">
         {c.characters.map((ch) => (
           <button

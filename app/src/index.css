@@ -772,7 +772,8 @@ button.who-n:hover {
   color: var(--faint);
 }
 
-.chip.face-chip {
+/* Tighter left edge only when a face sits there; text-only chips stay even. */
+.chip.face-chip:has(.face) {
   padding-left: 6px;
 }
 
@@ -1564,4 +1565,12 @@ dialog {
   padding: 0 4px;
   border-radius: 4px;
   background: var(--pop);
+}
+
+.tip.img-off {
+  margin-top: 12px;
+}
+
+.ev .tip.img-off {
+  margin-top: 0;
 }

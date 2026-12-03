@@ -182,7 +182,10 @@ export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progr
               type="button"
               className="pill img-pill"
               aria-pressed={images}
-              onClick={() => setImages(!images)}
+              onClick={() => {
+                if (!images) setFaces(true) // turning pictures back on brings the faces with them
+                setImages(!images)
+              }}
               title={images ? '이미지 끄기' : '이미지 켜기'}
             >
               <IconImage />
