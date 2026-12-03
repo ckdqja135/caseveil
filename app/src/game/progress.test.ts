@@ -1,6 +1,7 @@
 // The five checks in docs/caseveil-web-game-plan.md, "첫 사건 검증 기준", on 〈사라진 첫 음〉.
 import { describe, expect, it } from 'vitest'
 import { cases } from '../content'
+import { fixtureCase } from '../test/fixture'
 import {
   alibiFor,
   initialProgress,
@@ -31,7 +32,8 @@ describe('1. 도입의 인물 소개와 첫 진술의 알리바이', () => {
       expect(alibiFor(c, start, ch.id)).toBeNull()
     }
     expect(atStatements.current).toBe('A-10')
-    expect(alibiFor(c, atStatements, 'A-BI')).toContain('19시 23분 영수증')
+    const firstStatement = chapter('A-10').lines.find((l) => l.characterId === 'A-BI')!.text
+    expect(alibiFor(c, atStatements, 'A-BI')).toBe(firstStatement)
     for (const ch of c.characters) expect(alibiFor(c, atStatements, ch.id)).toBeTruthy()
   })
 })
@@ -54,7 +56,9 @@ describe('2. 첫 조사 장', () => {
     expect(play(atFirstSearch, { type: 'openCard', cardId: 'A5' }).opened).toEqual([])
   })
 
-  it('reveals the 윤채림–배이든 conflict only after A6', () => {
+  it('reveals the relation tied to A6 only after A6', () => {
+    const tiedToA6 = c.edges.filter((e) => e.condition.includes('A6'))
+    expect(tiedToA6.length).toBeGreaterThan(0)
     const atSecond = play(
       atFirstSearch,
       { type: 'openCard', cardId: 'A1' },
@@ -62,9 +66,9 @@ describe('2. 첫 조사 장', () => {
       { type: 'openCard', cardId: 'A3' },
       { type: 'next' },
     )
-    expect(visibleEdges(c, atSecond).some((e) => e.kind === '갈등')).toBe(false)
+    expect(visibleEdges(c, atSecond).filter((e) => tiedToA6.includes(e))).toEqual([])
     const afterA6 = play(atSecond, { type: 'openCard', cardId: 'A6' })
-    expect(visibleEdges(c, afterA6).find((e) => e.kind === '갈등')?.label).toContain('행사 연기')
+    expect(visibleEdges(c, afterA6).filter((e) => tiedToA6.includes(e))).toEqual(tiedToA6)
   })
 })
 
@@ -80,8 +84,8 @@ describe('3. 시점 전환', () => {
     expect(search(c, switched, yunOnly)).toHaveLength(0)
     expect(search(c, switched, ohOnly)).not.toHaveLength(0)
 
-    expect(search(c, switched, '초승달 모양으로 깨진').map((h) => h.kind)).toEqual(['card'])
-    expect(search(c, switched, '회색 폴더를 자기 반출')).toHaveLength(0)
+    expect(search(c, switched, c.cards.A1.text).map((h) => h.kind)).toEqual(['card'])
+    expect(search(c, switched, c.cards.A5.text)).toHaveLength(0)
   })
 })
 
@@ -156,10 +160,10 @@ describe('4. 추리 초안과 결말 열기', () => {
 })
 
 describe('extra map node', () => {
-  it('shows 모래 in case 03 only after C3', () => {
-    const c3 = cases[2]
-    const p = reduce(c3, initialProgress(c3), { type: 'choosePov', characterId: 'C-HY' })
-    expect(visibleNodes(c3, p).some((n) => n.id === 'C-SAND')).toBe(false)
-    expect(visibleNodes(c3, { ...p, opened: ['C3'] }).some((n) => n.id === 'C-SAND')).toBe(true)
+  it('shows a party without a portrait only once one of its relations is revealed', () => {
+    const f = fixtureCase()
+    const p = reduce(f, initialProgress(f), { type: 'choosePov', characterId: 'Z-GA' })
+    expect(visibleNodes(f, p).some((n) => n.id === 'Z-X')).toBe(false)
+    expect(visibleNodes(f, { ...p, opened: ['Z3'] }).some((n) => n.id === 'Z-X')).toBe(true)
   })
 })

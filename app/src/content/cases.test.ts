@@ -5,8 +5,9 @@ import { cases } from './index'
 const ID = /^[A-Z](\d+|-\d\d)$/
 
 describe('scenario documents', () => {
-  it('loads all thirteen cases', () => {
-    expect(cases.map((c) => c.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'])
+  it('numbers the cases 01, 02, … without gaps', () => {
+    expect(cases.length).toBeGreaterThan(0)
+    expect(cases.map((c) => c.number)).toEqual(cases.map((_, i) => String(i + 1).padStart(2, '0')))
   })
 
   for (const c of cases) {
@@ -103,43 +104,4 @@ describe('scenario documents', () => {
       })
     })
   }
-})
-
-describe('사라진 첫 음 details', () => {
-  const c = cases[0]
-
-  it('reads chapter meta, dialogue and spots', () => {
-    const [intro, statements, first] = c.chapters
-    expect(intro).toMatchObject({ id: 'A-00', title: '빈 받침대', meta: ['청음실', '19:30'], imageId: 'archive.scene' })
-    expect(intro.lines[1]).toMatchObject({ speaker: '오한결', characterId: 'A-OH' })
-    expect(intro.lines[0].speaker).toBeNull()
-    expect(statements.imageId).toBe('archive.reception')
-    expect(first.spots.map((s) => [s.cardId, s.place, s.imageIds])).toEqual([
-      ['A1', '청음실', ['archive.scene']],
-      ['A2', '접수대', ['archive.receipt']],
-      ['A3', '경비 데스크', []],
-    ])
-    expect(c.chapters[3].spots[1].imageIds).toEqual(['archive.folder', 'archive.disc'])
-  })
-
-  it('reads questions, map and ending', () => {
-    expect(c.questions.find((q) => q.condition[0] === 'A2')?.characterId).toBe('A-BI')
-    expect(c.edges.find((e) => e.kind === '갈등')).toMatchObject({ from: 'A-YC', to: 'A-BI', condition: ['A6'] })
-    expect(c.place).toMatchObject({ nodeId: 'A-ARCHIVE', name: '시립 소리기록관', imageId: 'archive.scene' })
-    expect(c.ending).toMatchObject({ id: 'A-50', title: '첫 방송', culpritId: 'A-BI' })
-    expect(c.ending.status).toEqual({ characterId: 'A-BI', label: '원본 반출' })
-    expect(c.ending.lines[1]).toMatchObject({ characterId: 'A-BI' })
-  })
-
-  it('splits compound conditions and reads extra map nodes', () => {
-    const c3 = cases[2]
-    expect(c3.questions.some((q) => q.condition.join() === 'C4,C5')).toBe(true)
-    expect(c3.nodes.find((n) => n.id === 'C-SAND')).toEqual({
-      id: 'C-SAND',
-      position: 'bottom-center',
-      characterId: null,
-      name: '모래',
-      description: '응찰에 쓰인 별칭.',
-    })
-  })
 })

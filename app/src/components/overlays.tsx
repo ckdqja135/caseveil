@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { alibiFor, nextAlibi, questionsFor, search, visibleEdges } from '../game/progress'
 import type { Anchor } from './anchor'
+import { resolveImage } from '../content/assets'
 import { AssetImage, Modal, SheetHead } from './common'
 import { IconCheck } from './icons'
 import { useImages } from './prefs'
@@ -114,6 +115,24 @@ export function NodeCard({ id, anchor }: { id: string; anchor?: Anchor }) {
           {name(e.from === id ? e.to : e.from)} · {e.label}
         </p>
       ))}
+    </Modal>
+  )
+}
+
+/** A scene or clue picture at full size. Board regions keep their own aspect ratio. */
+export function ImageViewer({ id }: { id: string }) {
+  const { close } = useReader()
+  const img = resolveImage(id)
+  if (!img) return null
+  const frame = img.kind === 'sprite' ? { width: `min(92vw, 960px, calc(74vh * ${img.width / img.height}))` } : undefined
+  return (
+    <Modal label={`${img.alt} 크게 보기`} onClose={close} className="viewer">
+      <SheetHead title={img.alt} onClose={close} />
+      <div className="viewer-b">
+        <div className="viewer-frame" style={frame}>
+          <AssetImage id={id} className="viewer-img" />
+        </div>
+      </div>
     </Modal>
   )
 }

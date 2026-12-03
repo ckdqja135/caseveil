@@ -6,6 +6,7 @@ import type { Anchor } from './anchor'
 export type Overlay =
   | { type: 'character'; id: string; anchor?: Anchor; show?: 'alibi' }
   | { type: 'evidence'; id: string }
+  | { type: 'image'; id: string }
   | { type: 'evidenceList' }
   | { type: 'node'; id: string; anchor?: Anchor }
   | { type: 'map' }

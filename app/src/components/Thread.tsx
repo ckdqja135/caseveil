@@ -3,6 +3,7 @@ import type { Chapter, Line } from '../content/types'
 import { canSubmit, isChapterComplete, povPassage, unreadAlibis } from '../game/progress'
 import { useStoredFlag } from '../game/storage'
 import { anchorOf } from './anchor'
+import { resolveImage } from '../content/assets'
 import { AssetImage, Rich } from './common'
 import { useImages } from './prefs'
 import { useReader } from './ReaderContext'
@@ -14,6 +15,22 @@ export function Bubble({ children, turn = false }: { children: ReactNode; turn?:
     <div className={`u ${turn ? 'turn' : ''}`}>
       <div className="bub">{children}</div>
     </div>
+  )
+}
+
+/** A picture that opens larger when pressed, for clues the reader is told to look closely at. */
+function Zoomable({ id, className }: { id: string; className: string }) {
+  const { open } = useReader()
+  return (
+    <button
+      type="button"
+      className="zoom"
+      onClick={() => open({ type: 'image', id })}
+      aria-label={`${resolveImage(id)?.alt ?? '이미지'} 크게 보기`}
+    >
+      <AssetImage id={id} className={className} />
+      <span className="zoom-hint">크게 보기</span>
+    </button>
   )
 }
 
@@ -55,7 +72,7 @@ export function Answer({
       <h2>{title}</h2>
       {sub && <p>{sub}</p>}
       {children}
-      {imageId && (images ? <AssetImage id={imageId} className="scene" /> : <ImagesOffTip />)}
+      {imageId && (images ? <Zoomable id={imageId} className="scene" /> : <ImagesOffTip />)}
     </div>
   )
 }
@@ -217,7 +234,7 @@ export function EvidenceBlock({ id }: { id: string }) {
       {images && spot && spot.imageIds.length > 0 && (
         <div className="ev-imgs">
           {spot.imageIds.map((imageId) => (
-            <AssetImage key={imageId} id={imageId} className="ev-img" />
+            <Zoomable key={imageId} id={imageId} className="ev-img" />
           ))}
         </div>
       )}
