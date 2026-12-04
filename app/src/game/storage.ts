@@ -12,7 +12,8 @@ export function loadProgress(c: CaseData): Progress | null {
   try {
     const saved = JSON.parse(raw) as Partial<Progress>
     const base = initialProgress(c)
-    return { ...base, ...saved, draft: { ...base.draft, ...saved.draft } }
+    // Older saves may carry a written reason as well; only the named suspect is kept.
+    return { ...base, ...saved, draft: { suspectId: saved.draft?.suspectId ?? base.draft.suspectId } }
   } catch {
     return null
   }
@@ -58,6 +59,19 @@ export function useStoredFlag(name: string, initial: boolean) {
   })
   useEffect(() => {
     localStorage.setItem(storageKey, value ? '1' : '0')
+  }, [storageKey, value])
+  return [value, setValue] as const
+}
+
+/** One of a few string choices kept in this browser. */
+export function useStoredChoice<T extends string>(name: string, initial: T, allowed: readonly T[]) {
+  const storageKey = `caseveil:${name}`
+  const [value, setValue] = useState<T>(() => {
+    const raw = localStorage.getItem(storageKey) as T | null
+    return raw && allowed.includes(raw) ? raw : initial
+  })
+  useEffect(() => {
+    localStorage.setItem(storageKey, value)
   }, [storageKey, value])
   return [value, setValue] as const
 }

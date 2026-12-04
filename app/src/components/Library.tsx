@@ -5,7 +5,7 @@ import { loadProgress, recentSlugs } from '../game/storage'
 import { AssetImage } from './common'
 import { IconUp } from './icons'
 import { BossButton } from './BossButton'
-import { useImages } from './prefs'
+import { usePrefs } from './prefs'
 import { RecentList, Shell, TopNav } from './Shell'
 
 function status(c: CaseData) {
@@ -41,7 +41,7 @@ function Resume() {
 
 export function Library() {
   const [query, setQuery] = useState('')
-  const { images } = useImages()
+  const { images } = usePrefs()
   const q = query.trim()
   const shown = cases.filter((c) => !q || c.title.includes(q) || c.place.name.includes(q))
 

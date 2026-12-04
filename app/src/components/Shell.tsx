@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode, type Ref } from 'react'
 import { cases } from '../content'
 import { loadProgress, recentSlugs } from '../game/storage'
-import { IconMenu, IconPencil, IconSearch, IconSidebar, Logo } from './icons'
+import { anchorOf, type Anchor } from './anchor'
+import { Modal } from './common'
+import { IconGear, IconMenu, IconPencil, IconSearch, IconSidebar, Logo } from './icons'
+import { SettingsSheet } from './Settings'
 
 const isNarrow = () => window.matchMedia('(max-width: 820px)').matches
 
@@ -72,6 +75,8 @@ export function Shell({
 }) {
   const [folded, setFolded] = useState(false)
   const [drawer, setDrawer] = useState(false)
+  const [menu, setMenu] = useState<Anchor | null>(null)
+  const [settings, setSettings] = useState(false)
   const toggle = () => (isNarrow() ? setDrawer((v) => !v) : setFolded((v) => !v))
 
   useEffect(() => {
@@ -100,13 +105,18 @@ export function Shell({
         <nav className="nav">{nav}</nav>
         <div className="side-scroll">{side}</div>
         <div className="side-foot">
-          <div className="me-row">
+          <button
+            type="button"
+            className="me-row"
+            aria-haspopup="menu"
+            onClick={(e) => setMenu(anchorOf(e.currentTarget))}
+          >
             <span className="me-dot">나</span>
-            <div>
+            <span className="me-text">
               <span>독자</span>
               <small>{footNote}</small>
-            </div>
-          </div>
+            </span>
+          </button>
         </div>
       </aside>
       <div className="shade" onClick={() => setDrawer(false)} />
@@ -122,6 +132,22 @@ export function Shell({
         </div>
         <div className="composer">{composer}</div>
       </main>
+      {menu && (
+        <Modal label="메뉴" onClose={() => setMenu(null)} anchor={menu} className="menu me-menu">
+          <button
+            type="button"
+            className="menu-item icon"
+            onClick={() => {
+              setMenu(null)
+              setSettings(true)
+            }}
+          >
+            <IconGear />
+            <span>설정</span>
+          </button>
+        </Modal>
+      )}
+      {settings && <SettingsSheet onClose={() => setSettings(false)} />}
     </div>
   )
 }

@@ -2,7 +2,7 @@ import type { MapEdge, MapPosition } from '../content/types'
 import { visibleEdges, visibleNodes } from '../game/progress'
 import { anchorOf } from './anchor'
 import { AssetImage, Modal, SheetHead } from './common'
-import { useImages } from './prefs'
+import { usePrefs } from './prefs'
 import { useReader } from './ReaderContext'
 import { Face } from './Thread'
 
@@ -39,7 +39,7 @@ function curve(a: [number, number], b: [number, number], viaCenter: boolean, nth
 
 export function RelationMap() {
   const { c, progress, open, close, faces } = useReader()
-  const { images } = useImages()
+  const { images } = usePrefs()
   const nodes = visibleNodes(c, progress)
   const edges = visibleEdges(c, progress)
   const position = (id: string) => c.nodes.find((n) => n.id === id)!.position

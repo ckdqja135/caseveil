@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BossContext } from './components/boss'
 import { BossScreen } from './components/BossScreen'
 import { Library } from './components/Library'
-import { ImagesContext } from './components/prefs'
+import { PrefsContext, type Theme } from './components/prefs'
 import { Reader } from './components/Reader'
 import { findCase } from './content'
 import type { CaseData } from './content/types'
-import { useProgress, useStoredFlag } from './game/storage'
+import { useProgress, useStoredChoice, useStoredFlag } from './game/storage'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -32,7 +32,18 @@ export default function App() {
   const toggle = useCallback(() => setBoss((b) => !b), [])
   const bossApi = useMemo(() => ({ boss, toggle }), [boss, toggle])
   const [images, setImages] = useStoredFlag('images', true)
-  const imagesApi = useMemo(() => ({ images, setImages }), [images, setImages])
+  const [faces, setFaces] = useStoredFlag('faces', true)
+  const [theme, setTheme] = useStoredChoice<Theme>('theme', 'system', ['system', 'light', 'dark'])
+  const prefs = useMemo(
+    () => ({ images, setImages, faces, setFaces, theme, setTheme }),
+    [images, setImages, faces, setFaces, theme, setTheme],
+  )
+
+  // "기기 설정" follows the system; light and dark override it (see the inline script in index.html).
+  useEffect(() => {
+    if (theme === 'system') delete document.documentElement.dataset.theme
+    else document.documentElement.dataset.theme = theme
+  }, [theme])
 
   // ESC swaps the work screen in and out from anywhere, ahead of dialogs closing on ESC.
   useEffect(() => {
@@ -51,13 +62,13 @@ export default function App() {
 
   return (
     <BossContext.Provider value={bossApi}>
-      <ImagesContext.Provider value={imagesApi}>
+      <PrefsContext.Provider value={prefs}>
         {/* The reading screen stays mounted underneath, so it comes back exactly as it was. */}
         <div className="view" inert={boss}>
           {c ? <CaseScreen key={c.slug} c={c} /> : <Library />}
         </div>
         {boss && <BossScreen />}
-      </ImagesContext.Provider>
+      </PrefsContext.Provider>
     </BossContext.Provider>
   )
 }

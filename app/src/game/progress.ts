@@ -9,7 +9,7 @@ export interface Progress {
   opened: string[]
   /** Characters whose alibi the reader has opened in their card. */
   alibisRead: string[]
-  draft: { suspectId: string; reasoning: string }
+  draft: { suspectId: string }
   submitted: boolean
   endingOpened: boolean
 }
@@ -20,7 +20,7 @@ export type Action =
   | { type: 'next' }
   | { type: 'openCard'; cardId: string }
   | { type: 'readAlibi'; characterId: string }
-  | { type: 'editDraft'; suspectId?: string; reasoning?: string }
+  | { type: 'editDraft'; suspectId: string }
   | { type: 'submit' }
   | { type: 'reviseSubmission' }
   | { type: 'openEnding' }
@@ -32,7 +32,7 @@ export function initialProgress(c: CaseData): Progress {
     reached: [],
     opened: [],
     alibisRead: [],
-    draft: { suspectId: '', reasoning: '' },
+    draft: { suspectId: '' },
     submitted: false,
     endingOpened: false,
   }
@@ -66,7 +66,7 @@ export function nextAlibi(c: CaseData, p: Progress, characterId: string): string
 }
 
 export function canSubmit(c: CaseData, p: Progress): boolean {
-  return unreadAlibis(c, p).length === 0 && p.draft.suspectId !== '' && p.draft.reasoning.trim() !== ''
+  return unreadAlibis(c, p).length === 0 && p.draft.suspectId !== ''
 }
 
 export function reduce(c: CaseData, p: Progress, a: Action): Progress {
@@ -98,15 +98,8 @@ export function reduce(c: CaseData, p: Progress, a: Action): Progress {
       if (!alibiFor(c, p, a.characterId) || p.alibisRead.includes(a.characterId)) return p
       return { ...p, alibisRead: [...p.alibisRead, a.characterId] }
     case 'editDraft':
-      if (p.submitted) return p
-      if (a.suspectId !== undefined && unreadAlibis(c, p).length > 0) return p
-      return {
-        ...p,
-        draft: {
-          suspectId: a.suspectId ?? p.draft.suspectId,
-          reasoning: a.reasoning ?? p.draft.reasoning,
-        },
-      }
+      if (p.submitted || unreadAlibis(c, p).length > 0) return p
+      return { ...p, draft: { suspectId: a.suspectId } }
     case 'submit':
       return canSubmit(c, p) ? { ...p, submitted: true } : p
     case 'reviseSubmission':

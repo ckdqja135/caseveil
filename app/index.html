@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Caseveil 사건집</title>
+    <script>
+      // Apply the saved theme before the first paint (see the settings window).
+      try {
+        const theme = localStorage.getItem('caseveil:theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
     <meta name="description" content="사건을 골라 네 사람 중 한 명의 시점으로 읽고, 진술과 증거를 대조해 범인을 지목하는 추리 게임." />
     <!-- Link previews (KakaoTalk and others). og:image needs the deployed address: set VITE_SITE_URL. -->
     <meta property="og:type" content="website" />

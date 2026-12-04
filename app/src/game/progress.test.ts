@@ -122,13 +122,12 @@ describe('알리바이를 모두 읽어야 지목', () => {
       atSubmit,
       ...['A-YC', 'A-BI', 'A-JD'].map((id): Action => ({ type: 'readAlibi', characterId: id })),
     )
-    const tried = play(threeRead, { type: 'editDraft', suspectId: 'A-BI', reasoning: '근거' }, { type: 'submit' })
-    expect(tried.draft).toEqual({ suspectId: '', reasoning: '' })
+    const tried = play(threeRead, { type: 'editDraft', suspectId: 'A-BI' }, { type: 'submit' })
+    expect(tried.draft).toEqual({ suspectId: '' })
     expect(tried.submitted).toBe(false)
-    expect(play(threeRead, { type: 'editDraft', reasoning: '초안' }).draft.reasoning).toBe('초안')
 
     const allRead = play(threeRead, { type: 'readAlibi', characterId: 'A-OH' })
-    const done = play(allRead, { type: 'editDraft', suspectId: 'A-BI', reasoning: '근거' }, { type: 'submit' })
+    const done = play(allRead, { type: 'editDraft', suspectId: 'A-BI' }, { type: 'submit' })
     expect(done.submitted).toBe(true)
   })
 })
@@ -138,19 +137,18 @@ describe('4. 추리 초안과 결말 열기', () => {
 
   it('keeps the draft while rereading earlier chapters', () => {
     expect(atSubmit.current).toBe('A-40')
-    const drafted = play(atSubmit, { type: 'editDraft', suspectId: 'A-BI', reasoning: '영수증은 발급 순간뿐' })
+    const drafted = play(atSubmit, { type: 'editDraft', suspectId: 'A-BI' })
     const back = play(drafted, { type: 'goto', chapterId: 'A-20' }, { type: 'goto', chapterId: 'A-40' })
-    expect(back.draft).toEqual({ suspectId: 'A-BI', reasoning: '영수증은 발급 순간뿐' })
+    expect(back.draft).toEqual({ suspectId: 'A-BI' })
   })
 
-  it('needs a suspect and reasoning to submit, and submission before the ending', () => {
+  it('needs a suspect to submit, and submission before the ending', () => {
     expect(play(atSubmit, { type: 'submit' }).submitted).toBe(false)
-    expect(play(atSubmit, { type: 'editDraft', suspectId: 'A-BI' }, { type: 'submit' }).submitted).toBe(false)
     expect(play(atSubmit, { type: 'openEnding' }).endingOpened).toBe(false)
 
-    const submitted = play(atSubmit, { type: 'editDraft', suspectId: 'A-BI', reasoning: '폴더' }, { type: 'submit' })
+    const submitted = play(atSubmit, { type: 'editDraft', suspectId: 'A-BI' }, { type: 'submit' })
     expect(submitted.submitted).toBe(true)
-    expect(play(submitted, { type: 'editDraft', reasoning: 'x' }).draft.reasoning).toBe('폴더')
+    expect(play(submitted, { type: 'editDraft', suspectId: 'A-YC' }).draft.suspectId).toBe('A-BI')
 
     const ended = play(submitted, { type: 'openEnding' })
     expect(ended).toMatchObject({ endingOpened: true, current: 'A-50' })

@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch } from 'react'
 import type { CaseData } from '../content/types'
 import { chapterById, type Action, type Progress } from '../game/progress'
-import { useStoredFlag } from '../game/storage'
 import { anchorOf } from './anchor'
 import { IconCards, IconChevron, IconImage, IconMap, IconUp } from './icons'
 import { ChapterMenu, CharacterCard, EvidenceList, EvidenceSheet, ImageViewer, NodeCard, SearchSheet } from './overlays'
 import { ReaderContext, useReader, type Overlay, type ReaderApi } from './ReaderContext'
 import { RelationMap } from './RelationMap'
 import { useBoss } from './boss'
-import { useImages } from './prefs'
+import { usePrefs } from './prefs'
 import { BossButton } from './BossButton'
 import { RecentList, Shell, TopNav } from './Shell'
 import { ChapterThread, EndingThread, Face, PovChoice } from './Thread'
@@ -80,8 +79,7 @@ function ChapterList() {
 export function Reader({ c, progress, dispatch }: { c: CaseData; progress: Progress; dispatch: Dispatch<Action> }) {
   const [stack, setStack] = useState<Overlay[]>([])
   const { boss } = useBoss()
-  const { images, setImages } = useImages()
-  const [faceSetting, setFaces] = useStoredFlag('faces', true)
+  const { images, setImages, faces: faceSetting, setFaces } = usePrefs()
   // The in-chapter find box belongs to one chapter and empties when the chapter changes.
   const [findState, setFindState] = useState({ chapter: progress.current, text: '', hit: 0 })
   const sameChapter = findState.chapter === progress.current

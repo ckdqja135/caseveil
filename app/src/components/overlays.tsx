@@ -1,17 +1,18 @@
-import { useState, type PointerEvent } from 'react'
+import { useState, type CSSProperties, type PointerEvent } from 'react'
 import { alibiFor, nextAlibi, questionsFor, search, visibleEdges } from '../game/progress'
 import type { Anchor } from './anchor'
 import { resolveImage } from '../content/assets'
+import type { CaseData } from '../content/types'
 import { AssetImage, Modal, SheetHead } from './common'
-import { IconCheck, IconSearch } from './icons'
+import { IconCheck, IconClose, IconSearch } from './icons'
 import { lensBackground } from './lens'
-import { useImages } from './prefs'
+import { usePrefs } from './prefs'
 import { useReader } from './ReaderContext'
 import { EvidenceBlock, Face } from './Thread'
 
 export function CharacterCard({ id, anchor, initial }: { id: string; anchor?: Anchor; initial?: 'alibi' }) {
   const { c, progress, dispatch, close, replace, faces, setFaces } = useReader()
-  const { images } = useImages()
+  const { images } = usePrefs()
   const [show, setShow] = useState<'alibi' | 'questions' | null>(initial ?? null)
   const ch = c.characters.find((x) => x.id === id)!
   const alibi = alibiFor(c, progress, id)
@@ -101,7 +102,7 @@ function AlibiEnd({ id, text, onNext }: { id: string; text: string; onNext: (nex
 /** The venue in the center of the map, or an extra party such as an alias. */
 export function NodeCard({ id, anchor }: { id: string; anchor?: Anchor }) {
   const { c, progress, close } = useReader()
-  const { images } = useImages()
+  const { images } = usePrefs()
   const node = c.nodes.find((n) => n.id === id)!
   const isPlace = id === c.place.nodeId
   const name = (nodeId: string) => c.nodes.find((n) => n.id === nodeId)?.name ?? nodeId
@@ -199,32 +200,54 @@ export function ImageViewer({ id }: { id: string }) {
   )
 }
 
+const NOTE_COLORS = ['yellow', 'pink', 'blue', 'green'] as const
+const NOTE_TILTS = [-2, 1.5, -1, 2.2, -1.6, 0.8]
+
+/** Each card keeps one sticky-note colour, by its place in the case's card list. */
+function noteColor(c: CaseData, id: string) {
+  return NOTE_COLORS[Math.max(0, Object.keys(c.cards).indexOf(id)) % NOTE_COLORS.length]
+}
+
+/** One evidence card as a sticky note popup. */
 export function EvidenceSheet({ id }: { id: string }) {
-  const { close } = useReader()
+  const { c, close } = useReader()
+  const spot = c.chapters.flatMap((ch) => ch.spots).find((s) => s.cardId === id)
   return (
-    <Modal label={`증거 카드 ${id}`} onClose={close} className="narrow">
-      <SheetHead title="증거 카드" onClose={close} />
-      <div className="sheet-b">
-        <EvidenceBlock id={id} />
-      </div>
+    <Modal label={`증거 카드 ${id}`} onClose={close} className={`postit note-${noteColor(c, id)}`}>
+      <span className="tape" aria-hidden />
+      <button type="button" className="icon-btn postit-close" onClick={close} aria-label="닫기">
+        <IconClose />
+      </button>
+      <EvidenceBlock id={id} />
+      {spot && <p className="postit-discovery">{spot.discovery}</p>}
     </Modal>
   )
 }
 
+/** The opened evidence pinned to a board as sticky notes. */
 export function EvidenceList() {
-  const { c, progress, close, replace } = useReader()
+  const { c, progress, close, open } = useReader()
+  const count = progress.opened.length
   return (
-    <Modal label="열린 증거" onClose={close} className="narrow">
-      <SheetHead title="열린 증거" sub={`${progress.opened.length}장 · 누르면 전문을 볼 수 있어요`} onClose={close} />
-      <div className="sheet-b list">
-        {progress.opened.length === 0 && <p className="empty">아직 열어 본 증거가 없어요.</p>}
-        {progress.opened.map((id) => (
-          <button key={id} type="button" className="list-row" onClick={() => replace({ type: 'evidence', id })}>
-            <span className="ev-id">{id}</span>
-            <span>
-              <b>{c.cards[id].place}</b>
-              <small>{c.cards[id].text}</small>
-            </span>
+    <Modal label="열린 증거" onClose={close} className="board-sheet">
+      <SheetHead
+        title="열린 증거"
+        sub={count ? `${count}장 · 포스트잇을 누르면 자세히 볼 수 있어요` : '조사한 곳의 증거가 여기에 붙어요'}
+        onClose={close}
+      />
+      <div className="board">
+        {count === 0 && <p className="empty">아직 열어 본 증거가 없어요.</p>}
+        {progress.opened.map((id, i) => (
+          <button
+            key={id}
+            type="button"
+            className={`note note-${noteColor(c, id)}`}
+            style={{ '--tilt': `${NOTE_TILTS[i % NOTE_TILTS.length]}deg` } as CSSProperties}
+            onClick={() => open({ type: 'evidence', id })}
+          >
+            <span className="nid">{id}</span>
+            <b>{c.cards[id].place}</b>
+            <span className="ntext">{c.cards[id].text}</span>
           </button>
         ))}
       </div>

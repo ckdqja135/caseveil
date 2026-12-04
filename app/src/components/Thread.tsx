@@ -5,7 +5,7 @@ import { useStoredFlag } from '../game/storage'
 import { anchorOf } from './anchor'
 import { resolveImage } from '../content/assets'
 import { AssetImage, Rich } from './common'
-import { useImages } from './prefs'
+import { usePrefs } from './prefs'
 import { useReader } from './ReaderContext'
 
 // ---- chat pieces -------------------------------------------------------------
@@ -36,7 +36,7 @@ function Zoomable({ id, className }: { id: string; className: string }) {
 
 /** Stands where a picture would be while images are off, with a way back on. */
 function ImagesOffTip({ label = '이미지를 꺼 두었어요.' }: { label?: string }) {
-  const { setImages } = useImages()
+  const { setImages } = usePrefs()
   const { setFaces } = useReader()
   return (
     <div className="tip img-off">
@@ -66,7 +66,7 @@ export function Answer({
   imageId?: string | null
   children?: ReactNode
 }) {
-  const { images } = useImages()
+  const { images } = usePrefs()
   return (
     <div className="a">
       <h2>{title}</h2>
@@ -190,7 +190,7 @@ export function PovPassage({ text, label = '의 시점' }: { text: string; label
  */
 function FaceTip({ chapterHasImage }: { chapterHasImage: boolean }) {
   const { faces, setFaces } = useReader()
-  const { images } = useImages()
+  const { images } = usePrefs()
   const [seen, setSeen] = useStoredFlag('face-tip-seen', false)
   if (!images) return chapterHasImage ? null : <ImagesOffTip />
   if (!faces) {
@@ -221,7 +221,7 @@ function FaceTip({ chapterHasImage }: { chapterHasImage: boolean }) {
 
 export function EvidenceBlock({ id }: { id: string }) {
   const { c, find } = useReader()
-  const { images } = useImages()
+  const { images } = usePrefs()
   const card = c.cards[id]
   const spot = c.chapters.flatMap((ch) => ch.spots).find((s) => s.cardId === id)
   return (
@@ -321,10 +321,7 @@ function Submission({ chapter }: { chapter: Chapter }) {
   if (submitted) {
     return (
       <>
-        <Bubble turn>
-          <b>{suspect?.name}</b>
-          <span className="pre">{draft.reasoning}</span>
-        </Bubble>
+        <Bubble turn>{suspect && josa(suspect.name, '을', '를')} 범인으로 지목할게요</Bubble>
         <div className="a">
           <p>
             {endingOpened
@@ -392,13 +389,6 @@ function Submission({ chapter }: { chapter: Chapter }) {
           </button>
         ))}
       </div>
-      <textarea
-        rows={5}
-        value={draft.reasoning}
-        aria-label="근거"
-        placeholder="근거를 적어 주세요. 앞 장과 열린 증거를 다시 봐도 작성한 내용은 남아요."
-        onChange={(e) => dispatch({ type: 'editDraft', reasoning: e.target.value })}
-      />
       <div className="form-row">
         <button type="button" className="chip" aria-expanded={hint} onClick={() => setHint(!hint)}>
           막혔을 때
@@ -498,10 +488,6 @@ export function EndingThread() {
         </p>
       </div>
       <div className="cmp">
-        <div>
-          <small>내가 제출한 근거</small>
-          <p className="pre">{progress.draft.reasoning}</p>
-        </div>
         <div>
           <small>증거 해설</small>
           {ending.explanation.map((p, i) => (
