@@ -24,6 +24,9 @@ import type {
 
 const NARRATION_LABELS = new Set(['내레이션', '도입 내레이션'])
 
+/** The scripts grade cases 입문/중급/고급; readers see plainer words. */
+const LEVELS: Record<string, string> = { 입문: '쉬움', 중급: '보통', 고급: '어려움' }
+
 const POSITIONS: Record<string, MapPosition> = {
   중앙: 'center',
   '왼쪽 위': 'top-left',
@@ -280,7 +283,7 @@ export function parseCase(slug: string, uiText: string, hostText: string): CaseD
     number: slug.slice(0, 2),
     title: titleLine.slice(2).split(' · ')[0].trim(),
     duration,
-    level,
+    level: LEVELS[level] ?? level,
     synopsis,
     coverImageId,
     characters,

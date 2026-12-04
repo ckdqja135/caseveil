@@ -6,7 +6,7 @@ const c = fixtureCase()
 
 describe('parseCase', () => {
   it('reads the case header and public background', () => {
-    expect(c).toMatchObject({ number: '99', title: '시험 사건', duration: '약 30분', level: '입문' })
+    expect(c).toMatchObject({ number: '99', title: '시험 사건', duration: '약 30분', level: '쉬움' })
     expect(c.synopsis).toBe('첫째 문단입니다. 같은 문단의 둘째 줄입니다.\n\n둘째 문단입니다.')
     expect(c.coverImageId).toBe('archive.scene')
   })

@@ -25,7 +25,7 @@ describe('scenario documents', () => {
 
       it('has play time and level', () => {
         expect(c.duration).toMatch(/^약 \d+분$/)
-        expect(['입문', '중급', '고급']).toContain(c.level)
+        expect(['쉬움', '보통', '어려움']).toContain(c.level)
       })
 
       it('has four characters with portraits', () => {
