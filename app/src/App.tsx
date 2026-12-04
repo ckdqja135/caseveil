@@ -57,8 +57,8 @@ export default function App() {
   }, [toggle])
 
   useEffect(() => {
-    document.title = boss ? '새 채팅' : c ? `${c.title} · Caseveil` : 'Caseveil 사건집'
-  }, [boss, c])
+    document.title = boss ? '새 채팅' : 'Caseveil'
+  }, [boss])
 
   return (
     <BossContext.Provider value={bossApi}>
