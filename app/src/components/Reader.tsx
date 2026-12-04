@@ -3,7 +3,7 @@ import type { CaseData } from '../content/types'
 import { chapterById, type Action, type Progress } from '../game/progress'
 import { anchorOf } from './anchor'
 import { IconCards, IconChevron, IconImage, IconMap, IconUp } from './icons'
-import { ChapterMenu, CharacterCard, EvidenceList, EvidenceSheet, ImageViewer, NodeCard, SearchSheet } from './overlays'
+import { ChapterMenu, CharacterCard, EvidenceList, EvidenceSheet, ImageViewer, NodeCard, NoteSheet, SearchSheet } from './overlays'
 import { ReaderContext, useReader, type Overlay, type ReaderApi } from './ReaderContext'
 import { RelationMap } from './RelationMap'
 import { useBoss } from './boss'
@@ -20,6 +20,8 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
       return <NodeCard id={overlay.id} anchor={overlay.anchor} />
     case 'evidence':
       return <EvidenceSheet id={overlay.id} />
+    case 'note':
+      return <NoteSheet id={overlay.id} />
     case 'image':
       return <ImageViewer id={overlay.id} />
     case 'evidenceList':

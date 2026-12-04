@@ -126,7 +126,7 @@ const LENS = 90 // magnifier radius in screen pixels
 
 export function ImageViewer({ id }: { id: string }) {
   const { close } = useReader()
-  const [magnify, setMagnify] = useState(true)
+  const [magnify, setMagnify] = useState(false)
   const [zoom, setZoom] = useState(3)
   const [lens, setLens] = useState<{ x: number; y: number; w: number; h: number; touch: boolean } | null>(null)
   const img = resolveImage(id)
@@ -208,8 +208,21 @@ function noteColor(c: CaseData, id: string) {
   return NOTE_COLORS[Math.max(0, Object.keys(c.cards).indexOf(id)) % NOTE_COLORS.length]
 }
 
-/** One evidence card as a sticky note popup. */
+/** One evidence card in a plain sheet, as opened from search. */
 export function EvidenceSheet({ id }: { id: string }) {
+  const { close } = useReader()
+  return (
+    <Modal label={`증거 카드 ${id}`} onClose={close} className="narrow">
+      <SheetHead title="증거 카드" onClose={close} />
+      <div className="sheet-b">
+        <EvidenceBlock id={id} />
+      </div>
+    </Modal>
+  )
+}
+
+/** One evidence card as a sticky note popup, opened from the evidence board only. */
+export function NoteSheet({ id }: { id: string }) {
   const { c, close } = useReader()
   const spot = c.chapters.flatMap((ch) => ch.spots).find((s) => s.cardId === id)
   return (
@@ -243,7 +256,7 @@ export function EvidenceList() {
             type="button"
             className={`note note-${noteColor(c, id)}`}
             style={{ '--tilt': `${NOTE_TILTS[i % NOTE_TILTS.length]}deg` } as CSSProperties}
-            onClick={() => open({ type: 'evidence', id })}
+            onClick={() => open({ type: 'note', id })}
           >
             <span className="nid">{id}</span>
             <b>{c.cards[id].place}</b>
