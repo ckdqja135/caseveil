@@ -1,6 +1,6 @@
 # Caseveil 이미지 에셋
 
-이미지 생성·편집 원본 51장과 프로그램으로 제작한 증거 화면 98장을 담았다. [UI 이미지 매니페스트](ui-assets.json)
+이미지 생성·편집 원본 55장과 프로그램으로 제작한 증거 화면 122장을 담았다. [UI 이미지 매니페스트](ui-assets.json)
 
 - 장면·인물·소품의 생성 원본은 글자 없는 그림을 기본으로 한다. 증거 카드 PNG는 사건별 카드 전문을 바탕으로 시각·수치·한글을 프로그램으로 조판한다. 비교 사진과 화면은 공개된 표식과 배치만 재현한다.
 - 증거 카드에는 해당 라운드에서 읽을 수 있는 자료만 담는다. PNG와 매니페스트 alt의 기록 문구는 진행자용 원안의 같은 카드 번호를 기준으로 확인한다.
@@ -214,3 +214,19 @@ Original Caseveil Korean mystery game wide 3:2 victim asset. Living portrait of 
 A1의 19시 22분 자동 점검 사진. `archive/scene.png`를 편집 대상으로, `archive/props.png`의 음반을 형태 참고로 사용했다.
 
 Use case: precise-object-edit. Produce the first automated display-inspection photo for the original Caseveil mystery game. Image 1 is the edit target showing the empty circular cradle in the archive listening room. Image 2 is a reference only for the transparent chipped disc on its left; never copy the image-2 composition or its other items. Add exactly one thin clear glass audio disc with a small center hole, seated flat in the existing bronze circular cradle in image 1. It must be visibly glass, with a controlled pale reflection and one small semicircular crescent or scallop chip in the outer glass rim at approximately the upper-right as seen in the photo. The chip is negative space in the glass edge, not a drawn crescent symbol. Make it possible to see the notch when inspecting the full-size picture, without enlarging or highlighting it out of proportion. Preserve the entire camera angle, composition, cradle, headphones, lamp and surrounding dusky listening room as closely as possible so this is recognizably the same fixed inspection camera. Subtle amber reflections are fine. Do not add a person, letters, labels, UI, arrows, timestamps or watermarks. Match aspect ratio and existing hand-painted editorial style.
+
+### `lighthouse/scene.png`
+
+Use case: stylized-concept. Original Korean Caseveil mystery-game chapter cover. Wide 3:2 illustration of the empty fog-bell room of an old converted Korean lighthouse during a windstorm at night. Square stone room, dark worn blue timber panels, one large antique black maritime fog bell hanging at the center, plain wooden bench, a brass table lamp and pale stormlight from a narrow salt streaked window. Nearby wooden doors on opposite sides; no people, no bodies or blood. Facing the bell, clear spatial composition. Restrained editorial digital painting with tactile paper grain, natural proportions, stormy navy and ochre light. No readable text, letters, labels, logo or watermark.
+
+### `lighthouse/cast.png`
+
+Use case: stylized-concept. Wide 3:2 character portrait atlas for original Korean mystery game. Four EQUAL vertical panels, strict hard vertical dividers at 25%, 50%, 75%, each contains exactly one different fictional Korean adult. Each face centered horizontally in its panel and at 39% image height, head and shoulders. From left to right: (1) woman lighthouse keeper in her late forties, short permed hair, worn wine-colored wool vest over utility shirt; (2) woman marine textiles restorer in her thirties, long dark hair tied low, bone-colored collared coat; (3) man family representative in his early forties, rough cropped hair, steel-blue fisherman pullover; (4) woman exhibition documentarian in her early forties, jaw-length straight hair, dark evergreen sweater. Neutral, equally attentive expressions, equal lighting and importance. Restrained hand-painted editorial digital illustration, tangible paper grain, natural proportions. Color backgrounds respectively dusty sienna, desaturated navy, pale gray, muted olive. No text, symbols, labels, border, watermark.
+
+### `portrait/scene.png`
+
+Use case: stylized-concept. Landscape 3:2 cover illustration for a Korean literary detective game. The empty portrait room of a well-kept older Korean townhouse, former cellist's family home now slowly becoming a chamber-music foundation. A single painted portrait of a middle-aged Korean female cellist on the wall seen at an angle, rosewood table with angular corner visible, carefully folded shawl on an empty chair, closed inherited walnut cabinet on opposite wall. Cool late November rain beyond broad window and one warm table lamp. Atmospheric stillness. Hand-painted restrained editorial illustration, tactile paper grain, subdued honey brown, blue gray, burgundy. Natural proportions. No people in the room, no bodies, no blood, no readable text, no logo.
+
+### `portrait/cast.png`
+
+Use case: stylized-concept. Landscape 3:2 portrait sprite board for a Korean literary murder mystery game. Four exactly equal tall vertical panels with boundaries at 25%, 50%, 75%, each with one different original fictional Korean adult at eye level, head and shoulders. Center each face horizontally in its panel at 39% canvas height and keep the entire head inside the panel. From left to right: (1) man in his late fifties, salt-and-pepper hair combed neatly, heavy brow, sand-gray suit and scarf, retired arts foundation director; (2) woman in late forties, shoulder-length hair pinned back, olive quilted vest and beige knit, house steward; (3) woman in her mid thirties, short sloping bob, dark red wool blouse, professional chamber musician; (4) man in early thirties, round glasses, slightly wavy hair, deep blue cotton jacket, foundation registrar. Neutral expressions and equal lighting/emphasis. Hand-painted restrained Korean editorial illustration, tactile paper grain, believable anatomy. Soft distinct backgrounds, no text, no logo, no shared objects.

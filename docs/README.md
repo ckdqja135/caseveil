@@ -17,8 +17,10 @@
 | 흰 봉투가 돌아온 밤 | [종자 온실 사건](11-the-white-envelope-ui.md) | [역할 카드 · 증거 · 정답](11-the-white-envelope.md) |
 | 막차가 오지 않는 밤 | [폐역 기록관 사건](12-the-train-that-never-came-ui.md) | [역할 카드 · 증거 · 정답](12-the-train-that-never-came.md) |
 | 눈길이 끊긴 밤 | [흰등산장 사건](13-the-snowbound-lodge-ui.md) | [역할 카드 · 증거 · 정답](13-the-snowbound-lodge.md) |
+| 안개 속에 남은 종 | [해각 등대 사건](14-the-bell-in-the-fog-ui.md) | [역할 카드 · 증거 · 정답](14-the-bell-in-the-fog.md) |
+| 초상 아래 두 번째 함 | [다현음악재단 사건](15-the-case-beneath-the-portrait-ui.md) | [역할 카드 · 증거 · 정답](15-the-case-beneath-the-portrait.md) |
 
-13편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 살해범을 제출한다.
+15편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 살해범을 제출한다.
 
 ## 게임 화면에 넣는 순서
 
