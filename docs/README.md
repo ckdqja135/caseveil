@@ -19,8 +19,20 @@
 | 눈길이 끊긴 밤 | [흰등산장 사건](13-the-snowbound-lodge-ui.md) | [역할 카드 · 증거 · 정답](13-the-snowbound-lodge.md) |
 | 안개 속에 남은 종 | [해각 등대 사건](14-the-bell-in-the-fog-ui.md) | [역할 카드 · 증거 · 정답](14-the-bell-in-the-fog.md) |
 | 초상 아래 두 번째 함 | [다현음악재단 사건](15-the-case-beneath-the-portrait-ui.md) | [역할 카드 · 증거 · 정답](15-the-case-beneath-the-portrait.md) |
+| 물 아래 마지막 불빛 | [폐수문 전시장 사건](16-the-last-light-underwater-ui.md) | [역할 카드 · 증거 · 정답](16-the-last-light-underwater.md) |
+| 막 아래 남은 이름 | [무용 기록관 사건](17-the-name-under-the-curtain-ui.md) | [역할 카드 · 증거 · 정답](17-the-name-under-the-curtain.md) |
+| 물이 식은 뒤 | [화암목욕탕 사건](18-after-the-water-cooled-ui.md) | [역할 카드 · 증거 · 정답](18-after-the-water-cooled.md) |
+| 스물두 번째 불빛 | [해명 조명전 사건](19-the-twenty-second-light-ui.md) | [역할 카드 · 증거 · 정답](19-the-twenty-second-light.md) |
+| 맞은편 불이 꺼진 뒤 | [서린직조원 사건](20-after-the-opposite-light-went-out-ui.md) | [역할 카드 · 증거 · 정답](20-after-the-opposite-light-went-out.md) |
+| 정박 전의 불빛 · 명람호 1부 | [명람호 선상 사건](21-lights-before-berthing-ui.md) | [역할 카드 · 증거 · 정답](21-lights-before-berthing.md) |
+| 마지막 접안표 · 명람호 2부 | [명람호 하선장 사건](22-the-last-berth-plate-ui.md) | [역할 카드 · 증거 · 정답](22-the-last-berth-plate.md) |
+| 벤치에 있던 시간 | [은가람아파트 사건](23-the-time-on-the-bench-ui.md) | [역할 카드 · 증거 · 정답](23-the-time-on-the-bench.md) |
+| 빗물마당으로 가는 길 | [모록동 갈림길 사건](24-the-way-to-rain-yard-ui.md) | [역할 카드 · 증거 · 정답](24-the-way-to-rain-yard.md) |
+| 창틀에 남은 한 장 | [풍곡재 자료 산장 사건](25-the-frame-in-the-storm-ui.md) | [역할 카드 · 증거 · 정답](25-the-frame-in-the-storm.md) |
+| 녹화 전의 붉은 선 · 제4스튜디오 1부 | [편집실 사건](26-the-red-line-before-taping-ui.md) | [역할 카드 · 증거 · 정답](26-the-red-line-before-taping.md) |
+| 송출되지 않은 증언 · 제4스튜디오 2부 | [편집본 보관실 사건](27-the-testimony-that-never-aired-ui.md) | [역할 카드 · 증거 · 정답](27-the-testimony-that-never-aired.md) |
 
-15편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 살해범을 제출한다.
+27편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 한 사람을 지목한다. 제4스튜디오 1부에서는 편집실을 조작한 사람을, 2부에서는 살해범을 찾는다.
 
 ## 게임 화면에 넣는 순서
 
