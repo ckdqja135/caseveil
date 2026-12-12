@@ -1219,6 +1219,162 @@
     "rawrecord.evidence-m12": {
       "file": "rawrecord/m12-evidence.png",
       "alt": "M12 채유리·백이건·곽재문 기록. 23:34 채유리는 편집 2실에서 나왔고 23:41 대기실에 봉투를 냈다. 백이건은 23:43~00:02 분장실 읽기 점검에 입회했다. 곽재문이 제외한 것은 시험 트랙 한 줄이며 현장 음성 원본은 보존됐다."
+    },
+    "pollsquare.scene": {
+      "file": "pollsquare/scene.png",
+      "alt": "유세가 끝난 해린시의 조용한 장비마당과 무대 반납 상자"
+    },
+    "pollsquare.evidence-q1": {
+      "file": "pollsquare/q1-evidence.png",
+      "alt": "Q1 장비마당 발견과 코트 확대. 23:26 장비 회수 직원이 백재림을 발견했다. 빈 무대 상자 옆에 회색 의전 코트 H-4가 보인다. 코트 어깨 안단에 옅은 녹색 마름모 세 개와 한 번 끊긴 황토색 선 하나가 남아 있다."
+    },
+    "pollsquare.evidence-q2": {
+      "file": "pollsquare/q2-evidence.png",
+      "alt": "Q2 장비 반납구의 상자. 23:14 장비 반납구 사진에 박도언과 녹색 덮개 상자가 찍혔다. 상자 옆면에는 C-10이 적혀 있다. 직원은 그때 금속 소리가 한 번 났다고 남겼다."
+    },
+    "pollsquare.evidence-q3": {
+      "file": "pollsquare/q3-evidence.png",
+      "alt": "Q3 원본 인계장 반송 요청. 연주혁이 쓴 반송 요청에 “원본 인계장 회수 / 아침 전까지”라고 적혀 있다. 그 옆에 백재림이 보낸 “공개본엔 승인자 한 명만 적겠습니다”라는 문장이 있다. 공개본에 올릴 승인자 이름은 이 메시지에 없다."
+    },
+    "pollsquare.evidence-q4": {
+      "file": "pollsquare/q4-evidence.png",
+      "alt": "Q4 송한결의 저장 문서. 송한결이 저장한 문서의 제목은 “사퇴문 초안”이며 시각은 22:31이다. 첫 줄에는 “내일 예정된 자리에서 제 이름을 빼 주십시오”라고 쓰여 있다. 마지막 확인란은 비어 있다."
+    },
+    "pollsquare.evidence-q5": {
+      "file": "pollsquare/q5-evidence.png",
+      "alt": "Q5 K-4 열쇠 봉투와 도장. 석미주가 받았던 봉투에는 “K-4 / 열쇠 1개”라고 적혀 있다. 별지에 23:02 반납 확인 도장이 있다. 석미주는 자료를 확인하다 가까운 곳에서 확인음이 두 번 났다고 했다."
+    },
+    "pollsquare.evidence-q6": {
+      "file": "pollsquare/q6-evidence.png",
+      "alt": "Q6 송출 예약과 인터뷰 목록. 박도언의 영상 표제는 “투표 전부터 들으세요”다. 파일 목록에는 침수 보전금 미지급 인터뷰가 올라 있다. 보관용 송출 예약은 23:09이고 인터뷰 대상의 이름을 가리는 요청에 석미주와 송한결이 확인했다."
+    },
+    "pollsquare.evidence-q7": {
+      "file": "pollsquare/q7-evidence.png",
+      "alt": "Q7 깨끗했던 코트와 경호 교신. 22:49 사진 속 의전 코트 H-4의 안단은 깨끗하다. 22:54 백재림은 경호원의 새 질문에 즉석으로 답하고 그 코트를 걸친 채 안쪽 구획으로 갔다. 감식은 코트 안단의 무늬가 사망에 이른 실내 접촉과 함께 남았으며, 장비마당의 충돌 흔적은 사망 뒤 생겼다고 판정했다. 안쪽에 들어간 뒤 재림이 살아서 바깥으로 나온 기록은 없다."
+    },
+    "pollsquare.evidence-q8": {
+      "file": "pollsquare/q8-evidence.png",
+      "alt": "Q8 두 방과 마당 바닥 대조. 후보 대기실 견본에는 옅은 녹색 마름모 세 개와 한 번 끊긴 황토색 선 하나가 함께 있다. 자료 열람실 견본에는 녹색 네모와 끊기지 않은 회색 선이 있다. 광장 뒤 장비마당은 무늬 없는 콘크리트이며 그날 상자에도 마름모 무늬 덮개는 쓰이지 않았다."
+    },
+    "pollsquare.evidence-q9": {
+      "file": "pollsquare/q9-evidence.png",
+      "alt": "Q9 두 방의 공동 경호 입회. 22:54부터 23:12까지 안쪽 구획 출입에 경호원이 입회했다. 후보 대기실의 방문 기록은 22:57~23:11 연주혁 한 명이다. 자료 열람실의 방문 기록은 23:01~23:08 석미주 한 명이다. 22:54부터 23:26 발견 때까지 경호 일지에 다른 방문자는 없다."
+    },
+    "pollsquare.evidence-q10": {
+      "file": "pollsquare/q10-evidence.png",
+      "alt": "Q10 반납 상자와 발견 장소 상자. C-10은 23:14에 광장 바깥 반납구에서 봉인됐고 안에는 접은 유세 음향 장비만 있었다. 금속 소리는 반납 직원이 잠금쇠를 확인할 때 기록됐다. 발견 장소 옆의 빈 상자는 C-12이며 C-10과는 다른 상자다."
+    },
+    "pollsquare.evidence-q11": {
+      "file": "pollsquare/q11-evidence.png",
+      "alt": "Q11 시민기록단 지급 원부 사본. 지급 원부 사본에는 “이주 보전금 2,400만 원 / 행사비 전용 / 지시 백재림 / 승인 연주혁”이라고 적혀 있다. 캠프 공개 예고본에서는 지시 항목이 빠져 있다. 원본 인계장은 반송 처리됐으며, 이 사본은 앞서 시민기록단에 별도로 접수됐다."
+    },
+    "pollsquare.evidence-q12": {
+      "file": "pollsquare/q12-evidence.png",
+      "alt": "Q12 반납·공동 발표·인터뷰 기록. K-4는 자료 열람실 문서함의 열쇠다. 23:02 확인음 두 번은 열람실에서 명부 반납을 접수할 때 난 소리다. 송한결의 최종 요청은 공동 발표 순서에서만 이름을 빼 달라는 것이다. 박도언의 예약 영상은 미지급 인터뷰 기록이며 주민 이름은 가린 상태다."
+    },
+    "lastorder.scene": {
+      "file": "lastorder/scene.png",
+      "alt": "이른 아침 여울의 식탁 주방과 냉동실 출입문"
+    },
+    "lastorder.evidence-h1": {
+      "file": "lastorder/h1-evidence.png",
+      "alt": "H1 주방 냉동실 발견 기록. 06:42 조식 보조 이주안이 납품 담당자와 냉동실을 열었다가 이서율을 발견했다. 검시 소견에 따르면 타인에 의한 질식이며 정확한 사망 시각은 특정되지 않는다. 서율의 손에 회흑색 조각이 끼어 있었다."
+    },
+    "lastorder.evidence-h2": {
+      "file": "lastorder/h2-evidence.png",
+      "alt": "H2 조리대의 새벽 마감표. 마감표 맨 위에는 “출력 04:55”라고 적혀 있다. 본문은 “T-18 / 시식 재확인 / 이서율”이다. 첫 입력 시각과 다시 출력된 것인지는 이 종이에 표시되지 않는다."
+    },
+    "lastorder.evidence-h3": {
+      "file": "lastorder/h3-evidence.png",
+      "alt": "H3 여울 국물 수첩과 메뉴 초안. 수첩의 조리법에는 “여울 국물 / 권다온”이라고 쓰여 있다. 시식 메뉴 초안에는 “여울 국물”만 나오고 작업자 표기란은 비어 있다. 메뉴 초안 한 부에 “폐기”라고 적힌 봉투가 씌워져 있다."
+    },
+    "lastorder.evidence-h4": {
+      "file": "lastorder/h4-evidence.png",
+      "alt": "H4 천소민의 두 서명. 홀 근무표의 이름은 천소민이다. 같은 사람이 서명한 별지에는 “곡진 생산자조합 대리인 천소민”이라고 적혀 있다. 요청 항목은 “시식비 수령인 원본 확인”이다."
+    },
+    "lastorder.evidence-h5": {
+      "file": "lastorder/h5-evidence.png",
+      "alt": "H5 녹음의 제목과 제작자. 21:37 시작으로 표시된 녹음 표제는 “주방에서 들은 말”이다. 이주안이 들고 온 사용동의서에 “음성 제작 이주안”이라는 표기가 있다. 첫 화면에는 실제 녹음 장소와 참석자 이름이 없다."
+    },
+    "lastorder.evidence-h6": {
+      "file": "lastorder/h6-evidence.png",
+      "alt": "H6 시식 장소와 뒤늦은 안내. 시식 장소는 3일 전 “여울의 식탁”에서 “곡진 시장 시식대”로 바뀌었다. 운영 확인란에는 유강문의 이름이 있다. 이서율에게 건넨 장소 변경 안내는 당일 21:52에 발송됐다. 안내를 읽었다는 기록은 없다."
+    },
+    "lastorder.evidence-h7": {
+      "file": "lastorder/h7-evidence.png",
+      "alt": "H7 T-18 최초 입력과 재출력. T-18 원본의 최초 입력은 20:46이고 작성자는 이서율이다. 04:55 행은 “집계 재출력”으로 표시되며 같은 번호다. 새벽에는 새 주문이나 신규 확인 응답이 기록되지 않았다."
+    },
+    "lastorder.evidence-h8": {
+      "file": "lastorder/h8-evidence.png",
+      "alt": "H8 마지막 직접 응답과 봉인. 21:12 납품 담당자의 새 질문에 이서율이 포장실에서 직접 답했고, 기록 화면에서 두 손은 비어 있다. 22:06 냉동실이 봉인됐고 06:42 다시 열 때까지 봉인은 온전했다. 그 사이 냉동실이 열린 기록은 없고 다른 출입구도 없다."
+    },
+    "lastorder.evidence-h9": {
+      "file": "lastorder/h9-evidence.png",
+      "alt": "H9 운반판 조각과 파손 단면. 손에 남은 회흑색 조각에는 흰 사선 하나와 구리색 점 두 개가 있다. 두 운반판의 손잡이에 같은 표시가 있다. P-3은 모서리가 온전하다. P-7은 손잡이 왼쪽 모서리가 깨졌고, 조각 단면의 요철이 그 결손부와 맞아떨어진다."
+    },
+    "lastorder.evidence-h10": {
+      "file": "lastorder/h10-evidence.png",
+      "alt": "H10 운반판 두 개의 인수와 반납. P-3은 21:18 권다온이 인수하고 21:26 온전하게 반납했다. P-7은 21:21 유강문이 왼쪽 모서리가 온전한 상태로 인수했다. 21:58 유강문이 반납할 때는 그 모서리가 깨져 있었다. 포장실 통과 영상에 유강문과 P-7이 함께 찍혔다. 두 판이 다른 사람에게 넘어간 기록은 없다."
+    },
+    "lastorder.evidence-h11": {
+      "file": "lastorder/h11-evidence.png",
+      "alt": "H11 입금 확인서와 수령인 별지. 확인서에는 “시식 참여비 1,800만 원 / 지급 완료 / 확인 민여겸·유강문”이라고 적혀 있다. 수령인 별지에는 실제 지급 0원, 이서율 입회 재확인 예정으로 표시됐다. 당일 20:33 재단 담당 민여겸이 유강문에게 “내일 이서율이 증언하지 못하게 해요. 약속한 대가는 별도로 치르겠습니다”라고 쓴 답장이 남아 있다."
+    },
+    "lastorder.evidence-h12": {
+      "file": "lastorder/h12-evidence.png",
+      "alt": "H12 홀과 시장의 입회 기록. 21:37~22:04 이주안의 홀 녹음에는 권다온과 입회 직원의 즉석 대화가 함께 남았다. 21:25 천소민은 홀 접수 직원에게 생산자조합 서류를 인계했다. 04:41~05:10 유강문이 곡진 시장 시식대에 있었던 것은 외부 직원이 확인했다. 이 확인표에는 전날 영업 뒤 행적이 기록되지 않는다."
+    },
+    "secondinspection.scene": {
+      "file": "secondinspection/scene.png",
+      "alt": "도현 경찰학교에 재현한 하현수문 점검실의 빈 출입문"
+    },
+    "secondinspection.evidence-k1": {
+      "file": "secondinspection/k1-evidence.png",
+      "alt": "K1 재현실 발견과 표찰 앞면. 18:16 생활지도 교관 고은재가 정하령을 발견했다고 신고했다. 정하령이 단 회색 줄 표찰의 겉면에는 “현장기록 4호”라고 적혀 있다. 실습 인형의 표찰과 달리 그가 실제로 착용한 상태였다."
+    },
+    "secondinspection.evidence-k2": {
+      "file": "secondinspection/k2-evidence.png",
+      "alt": "K2 같은 4호 표찰의 두 뒷면. 보드에는 같은 겉면의 “현장기록 4호” 두 개가 보인다. 두 홀더에는 모두 회색 줄이 있다. 보드 사진에서는 하나의 뒷면에 주홍 사선 한 줄, 다른 하나의 뒷면에 주홍 사선 두 줄이 보인다. 지급자 이름은 보드에 없다."
+    },
+    "secondinspection.evidence-k3": {
+      "file": "secondinspection/k3-evidence.png",
+      "alt": "K3 신도헌의 첫 진술과 교재 인용문. 17:40 신겨레가 낸 재검토 요청에 “형의 첫 진술은 1번 점검실 바깥이었다”라고 적혀 있다. 신도헌 이름의 교재 인용문에는 “2번 점검실 안쪽에 들어갔다”라고 쓰여 있다. 신청서 아래에는 “오늘 교관에게 답을 듣겠습니다”라고 덧붙였다."
+    },
+    "secondinspection.evidence-k4": {
+      "file": "secondinspection/k4-evidence.png",
+      "alt": "K4 원본 사진의 문틀 확대. 소재은이 제출한 사진의 시각은 2018년 11월 4일 20:39이다. 문틀 안쪽에 세로 흰 줄 두 개가 보인다. 열린 문 아래에는 민석완의 이름표가 달린 작업 소매가 있다. 사진에 찍힌 문 번호는 가려져 있다."
+    },
+    "secondinspection.evidence-k5": {
+      "file": "secondinspection/k5-evidence.png",
+      "alt": "K5 신고·출동 지시·정정의 순서. 2018년 11월 4일 20:46 첫 신고의 위치는 “1번 점검실 밖”이다. 20:48 출동 지시에 “2번 점검실 안쪽 먼저 확인 / G-5”라고 쓰여 있다. 2번 점검실로 정정된 신고가 접수된 때는 20:53이다."
+    },
+    "secondinspection.evidence-k6": {
+      "file": "secondinspection/k6-evidence.png",
+      "alt": "K6 교육부의 재검토 접수 표지. 강욱진 서명이 있는 교재 재검토 접수 표지가 교육부 책상에 있다. 접수물 반출 확인은 18:05다. 강욱진은 그때 실습실에 들어가 그 종이를 챙겼다고 말했다."
+    },
+    "secondinspection.evidence-k7": {
+      "file": "secondinspection/k7-evidence.png",
+      "alt": "K7 마지막 응답과 두 번의 입실. 17:46 정하령이 복도 직원의 새 질문에 즉석으로 답했다. 17:54에 재현실에 들어가 17:59에 나온 한 사람의 얼굴은 화면에서 알아볼 수 없다. 다음 입실은 18:05 강욱진이다. 그때 정하령이 이미 사망했음이 현장 확인과 감식에서 확인됐다. 이 구간에 다른 통과는 없었다."
+    },
+    "secondinspection.evidence-k8": {
+      "file": "secondinspection/k8-evidence.png",
+      "alt": "K8 청록색 표찰과 회색 홀더 비교. 17:46 정하령의 표찰은 청록색 끈의 개인용 V-9이다. 18:05 사진과 현장에서 회수한 회색 홀더의 표시가 일치한다. 회수한 홀더의 안쪽 번호는 L-12다. L-12 뒷면은 왼쪽 위 모서리가 비스듬히 잘렸고 주홍 사선이 한 줄이다. 17:54 방문자에게 같은 모서리와 사선이 달린 홀더가 보인다."
+    },
+    "secondinspection.evidence-k9": {
+      "file": "secondinspection/k9-evidence.png",
+      "alt": "K9 두 점검실의 문틀 표식. 2018년 실측 도면의 1번 점검실 문틀에는 흰 네모가 하나 있다. 2번 점검실 문틀에는 세로 흰 줄 두 개가 있다. 교재 첫 장은 민석완이 1번 점검실 밖에서 처음 확인됐다고 가르친다."
+    },
+    "secondinspection.evidence-k10": {
+      "file": "secondinspection/k10-evidence.png",
+      "alt": "K10 L-12 지급과 V-9 회수. 17:31 고은재가 L-12를 지급받았다. 같은 겉면의 L-13은 훈련용 인형에 달려 있었고 그날 회수될 때도 같은 상태였다. 18:19 물품 확인에서 고은재가 갖고 있던 청록색 끈의 V-9를 회수했다. 개인용 번호의 등록자는 정하령이다."
+    },
+    "secondinspection.evidence-k11": {
+      "file": "secondinspection/k11-evidence.png",
+      "alt": "K11 교대 기록의 배정자와 출입 구간. 2018년 11월 4일 당시 G-5 배정자는 고은재다. 2번 점검실의 20:35~20:42 출입 확인에는 고은재 한 사람만 있다. 20:36 민석완은 2번 안에서 외부 근무자의 호출에 답했다. 20:42 외부 직원은 움직이지 않는 민석완을 발견해 신고를 요청했다. 구조 기록에는 도착 전 사망으로 적혀 있다. 신도헌의 첫 진술은 “1번 점검실 바깥”이다. “2번 점검실 안쪽”을 넣은 교재 편입 기록에는 수정 고은재, 승인 강욱진이라고 적혀 있다."
+    },
+    "secondinspection.evidence-k12": {
+      "file": "secondinspection/k12-evidence.png",
+      "alt": "K12 교육생 접수·퇴실과 공식 신고. 17:38 소재은의 사진 원본이 현장 접수됐다. 17:44 신겨레가 재현실을 떠났으며 이후 기록실에 있던 두 교육생을 직원이 확인했다. 18:05 강욱진이 사진 한 장과 함께 기록한 반출물은 자기 서명이 있는 접수 표지이며 첫 신고 시각은 18:16이다."
     }
   },
   "atlases": {
@@ -2477,6 +2633,111 @@
           "alt": "곽재문",
           "x": 1170,
           "y": 192,
+          "width": 350,
+          "height": 350
+        }
+      }
+    },
+    "pollsquare.cast": {
+      "file": "pollsquare/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "pollsquare.song-hangyeol": {
+          "alt": "송한결",
+          "x": 17,
+          "y": 250,
+          "width": 350,
+          "height": 350
+        },
+        "pollsquare.yeon-juhyeok": {
+          "alt": "연주혁",
+          "x": 403,
+          "y": 260,
+          "width": 350,
+          "height": 350
+        },
+        "pollsquare.seok-miju": {
+          "alt": "석미주",
+          "x": 786,
+          "y": 275,
+          "width": 350,
+          "height": 350
+        },
+        "pollsquare.park-doeon": {
+          "alt": "박도언",
+          "x": 1170,
+          "y": 245,
+          "width": 350,
+          "height": 350
+        }
+      }
+    },
+    "lastorder.cast": {
+      "file": "lastorder/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "lastorder.gwon-daon": {
+          "alt": "권다온",
+          "x": 17,
+          "y": 251,
+          "width": 350,
+          "height": 350
+        },
+        "lastorder.yu-gangmun": {
+          "alt": "유강문",
+          "x": 403,
+          "y": 226,
+          "width": 350,
+          "height": 350
+        },
+        "lastorder.cheon-somin": {
+          "alt": "천소민",
+          "x": 786,
+          "y": 214,
+          "width": 350,
+          "height": 350
+        },
+        "lastorder.i-juan": {
+          "alt": "이주안",
+          "x": 1160,
+          "y": 211,
+          "width": 350,
+          "height": 350
+        }
+      }
+    },
+    "secondinspection.cast": {
+      "file": "secondinspection/cast.png",
+      "width": 1536,
+      "height": 1024,
+      "sprites": {
+        "secondinspection.gang-ukjin": {
+          "alt": "강욱진",
+          "x": 17,
+          "y": 191,
+          "width": 350,
+          "height": 350
+        },
+        "secondinspection.go-eunjae": {
+          "alt": "고은재",
+          "x": 403,
+          "y": 188,
+          "width": 350,
+          "height": 350
+        },
+        "secondinspection.so-jaeeun": {
+          "alt": "소재은",
+          "x": 786,
+          "y": 204,
+          "width": 350,
+          "height": 350
+        },
+        "secondinspection.sin-gyeore": {
+          "alt": "신겨레",
+          "x": 1170,
+          "y": 205,
           "width": 350,
           "height": 350
         }

@@ -31,8 +31,11 @@
 | 창틀에 남은 한 장 | [풍곡재 자료 산장 사건](25-the-frame-in-the-storm-ui.md) | [역할 카드 · 증거 · 정답](25-the-frame-in-the-storm.md) |
 | 녹화 전의 붉은 선 · 제4스튜디오 1부 | [편집실 사건](26-the-red-line-before-taping-ui.md) | [역할 카드 · 증거 · 정답](26-the-red-line-before-taping.md) |
 | 송출되지 않은 증언 · 제4스튜디오 2부 | [편집본 보관실 사건](27-the-testimony-that-never-aired-ui.md) | [역할 카드 · 증거 · 정답](27-the-testimony-that-never-aired.md) |
+| 후보가 나오지 않은 광장 | [해린시 합동 유세장 사건](28-the-square-before-the-vote-ui.md) | [역할 카드 · 증거 · 정답](28-the-square-before-the-vote.md) |
+| 다시 찍힌 마지막 주문 | [여울의 식탁 사건](29-the-last-order-printed-twice-ui.md) | [역할 카드 · 증거 · 정답](29-the-last-order-printed-twice.md) |
+| 두 번째 문을 먼저 불렀다 | [도현 경찰학교 사건](30-the-second-door-called-first-ui.md) | [역할 카드 · 증거 · 정답](30-the-second-door-called-first.md) |
 
-27편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 한 사람을 지목한다. 제4스튜디오 1부에서는 편집실을 조작한 사람을, 2부에서는 살해범을 찾는다.
+30편 모두 공개 도입에서 피해자의 이름과 피살 사실이 드러난다. 두 조사에서 동기·알리바이·현장 증거를 대조해 한 사람을 지목한다. 제4스튜디오 1부에서는 편집실을 조작한 사람을, 2부에서는 살해범을 찾는다.
 
 ## 게임 화면에 넣는 순서
 

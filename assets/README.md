@@ -1,6 +1,6 @@
 # Caseveil 이미지 에셋
 
-이미지 생성·편집 원본 78장과 프로그램으로 제작한 증거 화면 266장을 담았다. [UI 이미지 매니페스트](ui-assets.json)
+이미지 생성·편집 원본 84장과 프로그램으로 제작한 증거 화면 302장을 담았다. [UI 이미지 매니페스트](ui-assets.json)
 
 - 장면·인물·소품의 생성 원본은 글자 없는 그림을 기본으로 한다. 증거 카드 PNG는 사건별 카드 전문을 바탕으로 시각·수치·한글을 프로그램으로 조판한다. 비교 사진과 화면은 공개된 표식과 배치만 재현한다.
 - 증거 카드에는 해당 라운드에서 읽을 수 있는 자료만 담는다. PNG와 매니페스트 alt의 기록 문구는 진행자용 원안의 같은 카드 번호를 기준으로 확인한다.
@@ -322,3 +322,27 @@ Use case: illustration-story. Four head-and-shoulders portraits atlas for an ori
 ### `rawrecord/scene.png`
 
 Use case: stylized-concept. Original Korean web mystery game background, 3:2 landscape. Back archive room of a small Korean indie TV production studio in early dawn, modest listening station and partially open shallow drawer of organized paper sleeves, vintage monitor showing abstract blank bars without numbers, orderly file boxes, pale bluish windows, a low amber desk light. Painted Korean editorial graphic novel, tactile matte paper and dusty muted grays. Quiet, believable work space. No people, bodies, wounds, weapons, readable text, logos or watermark.
+
+### `pollsquare/scene.png`
+
+Use case: stylized-concept. 3:2 landscape visual for an original Korean literary mystery game. Empty equipment return courtyard immediately behind a modest campaign-stage complex in a fictional Korean city at night, view from ground level. Wet tiled paving, stacked lightweight stage flight cases along a painted low concrete wall, dark unoccupied wheeled platform, soundstage entrance and one distant amber security light, backdrop of plain urban brick buildings. Restrained hand-painted Korean graphic novel with graphite lines, tactile paper grain, cool gray-blue with subtle warm ochre. Realistic scale and ordinary municipal architecture. No people, bodies, injuries, weapons, campaign branding, symbols, text, or watermark.
+
+### `pollsquare/cast.png`
+
+Use case: illustration-story. 3:2 landscape portrait atlas for an original Korean literary mystery. Exactly four adjacent equal-width vertical panels without gutters, head and shoulders and the whole head inside its own panel, each face centered horizontally within its panel and around 37% of canvas height. Four distinct fictional Korean adults left to right: (1) woman around 48, rival presidential candidate, thoughtful wide-set face, long bob with a few gray streaks and muted navy blazer; (2) man around 46, campaign treasurer, narrow face and tidy side-parted black hair, dark taupe suit with no tie; (3) woman around 53, runs a neighborhood relief foundation, wavy short black hair with silver at temples and olive knit jacket over ochre blouse; (4) man around 34, live audio producer, slightly wavy short hair and rust work jacket with plain dark shirt. Equal soft lighting and similar head sizes, quiet composed neutral expressions. Contemporary Korean editorial hand-painted art with tactile paper grain and natural anatomy. No text, flags, pins, weapons, gore, logos or watermark.
+
+### `lastorder/scene.png.png`
+
+Use case: stylized-concept. Original Korean web mystery game, 3:2 landscape. An empty midsize high-end contemporary Korean tasting restaurant's professional kitchen just before dawn, cold-storage door at far right with frosted metal surface and small industrial frame, bare open stainless plating counter to left, orderly beige crates and slate green tile wall, dim cool blue task light, soft early morning amber through narrow high window. View from kitchen entrance. Observed everyday architecture with believable small restaurant scale, restrained hand-painted Korean editorial graphic novel with tactile paper grain and cool slate tones. No people, bodies, injury, knives, blood, food packaging text, letters, logo or watermark.
+
+### `lastorder/cast.png.png`
+
+Use case: illustration-story. 3:2 landscape portrait atlas for an original Korean literary mystery. Four exactly equal-width adjoining vertical panels, no gutters, center each full head horizontally at 12.5%,37.5%,62.5%,87.5% and vertically around 38%. Equal head size, head and shoulders. Left to right four distinct fictional contemporary Korean adults: (1) a woman in her late thirties, sous-chef, loosely tied back dark wavy hair and cream chef jacket with no text, thoughtful; (2) a man in his late forties, restaurant operations director, dark side-parted hair with a little gray and dark blue overshirt over knit tee, reserved; (3) a woman in early thirties, dining floor manager, sharp short bob, dusty ochre collared shirt, attentive; (4) a man in late thirties, prep hand, slightly tousled short hair, round glasses and muted sage apron, quiet. Consistent neutral everyday expressions, same emphasis and soft lighting in each panel. Korean editorial character painting with natural anatomy, tactile paper grain, four distinct soft slate and neutral backdrops. No writing, branding, props, logos, weapons or gore.
+
+### `secondinspection/scene.png.png`
+
+Use case: stylized-concept. Original Korean web mystery game, landscape 3:2. Empty police training institute reconstruction classroom at dusk, with a mock municipal inspection-room doorway built in a practical old beige concrete classroom, glazed transom and simple modern classroom lights, archiving board with blank cards, no writing, a dark-green vinyl floor, and one windowsill catching gray late light. Dim realistic Korean public educational building. Restrained hand-painted Korean editorial graphic novel, natural shadows, tactile paper grain, beige and blue-green accents. No people, bodies, mannequins, weapons, injury, blood, readable typography, symbols, badges, logos or watermark.
+
+### `secondinspection/cast.png.png`
+
+Use case: illustration-story. 3:2 landscape atlas for an original Korean literary mystery. Four exactly equal-width vertical portrait panels adjacent without gutters. Place each entire head centered horizontally at 12.5%, 37.5%, 62.5% and 87.5% and vertically at approximately 40%, with similar head sizes. Left to right four fictional contemporary Korean adults: (1) a middle-aged high-ranking academy administrator man in his mid-fifties, graying neatly swept hair and subdued dark cardigan over gray shirt; (2) a woman police-academy instructor in her late forties, precise chin-length dark hair, slate jacket with no insignia; (3) a woman trainee around thirty, wavy hair pulled low with a pale sand blouse beneath gray-green training jacket; (4) a man trainee in his early thirties, short tousled dark hair, deep rust knit under neutral charcoal training jacket. Even lighting, neutral expressions, restrained paper-grain Korean editorial character painting and natural anatomy. No figures crossing the partitions, lettering, branding, props, insignia, weapons, blood or watermark.
